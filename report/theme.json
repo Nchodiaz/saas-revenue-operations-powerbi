@@ -1,0 +1,22 @@
+{
+  "name": "SaaS Revenue Operations",
+  "dataColors": ["#2563EB", "#0F766E", "#F59E0B", "#DC2626", "#8B5CF6", "#64748B"],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#2563EB",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#0F172A"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#475569"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0F172A"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 6}],
+        "visualHeader": [{"show": false}]
+      }
+    }
+  }
+}
+

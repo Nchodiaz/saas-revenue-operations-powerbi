@@ -1,0 +1,125 @@
+// Core revenue measures
+MRR =
+SUM ( FactMonthlyRevenue[EndingMRR] )
+
+ARR =
+[MRR] * 12
+
+Beginning MRR =
+SUM ( FactMonthlyRevenue[BeginningMRR] )
+
+New MRR =
+SUM ( FactMonthlyRevenue[NewMRR] )
+
+Expansion MRR =
+SUM ( FactMonthlyRevenue[ExpansionMRR] )
+
+Contraction MRR =
+SUM ( FactMonthlyRevenue[ContractionMRR] )
+
+Churn MRR =
+SUM ( FactMonthlyRevenue[ChurnMRR] )
+
+Net New MRR =
+[New MRR] + [Expansion MRR] - [Contraction MRR] - [Churn MRR]
+
+MRR Previous Month =
+CALCULATE ( [MRR], DATEADD ( DimDate[MonthStart], -1, MONTH ) )
+
+MRR Growth % =
+DIVIDE ( [MRR] - [MRR Previous Month], [MRR Previous Month] )
+
+NRR % =
+DIVIDE (
+    [Beginning MRR] + [Expansion MRR] - [Contraction MRR] - [Churn MRR],
+    [Beginning MRR]
+)
+
+GRR % =
+DIVIDE ( [Beginning MRR] - [Contraction MRR] - [Churn MRR], [Beginning MRR] )
+
+// Customer measures
+Active Customers =
+CALCULATE (
+    DISTINCTCOUNT ( FactMonthlyRevenue[CustomerID] ),
+    FactMonthlyRevenue[IsActiveEnd] = 1
+)
+
+Beginning Customers =
+SUM ( FactMonthlyRevenue[IsActiveStart] )
+
+New Customers =
+SUM ( FactMonthlyRevenue[IsNew] )
+
+Churned Customers =
+SUM ( FactMonthlyRevenue[IsChurned] )
+
+Logo Churn % =
+DIVIDE ( [Churned Customers], [Beginning Customers] )
+
+ARPA =
+DIVIDE ( [MRR], [Active Customers] )
+
+// Profitability and operations
+Revenue =
+SUM ( FactMonthlyRevenue[RecognizedRevenue] )
+
+Gross Profit =
+SUM ( FactMonthlyRevenue[GrossProfit] )
+
+Gross Margin % =
+DIVIDE ( [Gross Profit], [Revenue] )
+
+Support Tickets =
+SUM ( FactMonthlyRevenue[SupportTickets] )
+
+Tickets per Customer =
+DIVIDE ( [Support Tickets], [Active Customers] )
+
+Average NPS =
+AVERAGE ( FactMonthlyRevenue[NPS] )
+
+// Acquisition efficiency
+Marketing Spend =
+SUM ( FactMarketing[Spend] )
+
+Leads =
+SUM ( FactMarketing[Leads] )
+
+Sales Qualified Leads =
+SUM ( FactMarketing[SQLs] )
+
+Marketing New Customers =
+SUM ( FactMarketing[NewCustomers] )
+
+Lead to SQL % =
+DIVIDE ( [Sales Qualified Leads], [Leads] )
+
+SQL to Customer % =
+DIVIDE ( [Marketing New Customers], [Sales Qualified Leads] )
+
+CAC =
+DIVIDE ( [Marketing Spend], [Marketing New Customers] )
+
+LTV =
+DIVIDE ( [ARPA] * [Gross Margin %], [Logo Churn %] )
+
+LTV to CAC =
+DIVIDE ( [LTV], [CAC] )
+
+// Target measures
+MRR Target =
+SUM ( Targets[MRRTarget] )
+
+MRR vs Target =
+[MRR] - [MRR Target]
+
+MRR Target Attainment % =
+DIVIDE ( [MRR], [MRR Target] )
+
+NRR Target =
+AVERAGE ( Targets[NRRTarget] )
+
+NRR vs Target =
+[NRR %] - [NRR Target]
+

@@ -1,0 +1,161 @@
+# SaaS Revenue Operations — Power BI
+
+[![Power BI](https://img.shields.io/badge/Power%20BI-semantic%20model-F2C811?logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![DAX](https://img.shields.io/badge/DAX-30%2B%20measures-2563EB)](dax/measures.dax)
+[![Model](https://img.shields.io/badge/model-star%20schema-0F766E)](model/relationships.md)
+[![Tests](https://img.shields.io/badge/model%20checks-passing-047857)](#quality-controls)
+
+A source-controlled Power BI case study for a fictional B2B SaaS company. It combines
+subscription revenue, customer retention, profitability, support operations and acquisition
+efficiency in one semantic model.
+
+![Executive dashboard](assets/dashboard-preview.png)
+
+## Business scenario
+
+Leadership needs to understand why recurring revenue stopped growing even though the company
+continues to acquire customers. The report is designed to answer four questions:
+
+1. Is MRR growth coming from acquisition or expansion?
+2. Are churn and contraction eroding the installed base?
+3. Which plans and regions produce attractive gross margins?
+4. Which acquisition channels create customers efficiently?
+
+## Executive findings
+
+December 2025 closes with the following results:
+
+| KPI | Result |
+|---|---:|
+| Monthly recurring revenue | **€264K** |
+| Annual recurring revenue | **€3.17M** |
+| Net revenue retention | **88.8%** |
+| Logo churn | **6.3%** |
+| Gross margin | **74.4%** |
+| Active customers | **252** |
+| MRR growth vs. Dec 2024 | **1.1%** |
+| MRR target attainment | **85.0%** |
+
+The model shows a retention problem rather than an acquisition problem. Expansion MRR does not
+offset contraction and churn, December target attainment falls to 85.0%, and MRR ends only 1.1%
+above the prior year. The recommended order of operations is:
+
+1. Investigate churn by plan, segment, support load and NPS.
+2. Build a customer-success intervention for high-MRR accounts with deteriorating service signals.
+3. Reassess acquisition growth only after NRR returns above 100%.
+
+## What this project demonstrates
+
+- A Power BI-friendly star schema with two fact tables and four conformed dimensions.
+- Explicit DAX measures for MRR, ARR, NRR, GRR, churn, gross margin, CAC and LTV:CAC.
+- A complete MRR bridge: beginning + new + expansion − contraction − churn = ending MRR.
+- Time intelligence, target variance and safe `DIVIDE` patterns.
+- Power Query import patterns and typed CSV sources.
+- A reusable report theme and a four-page dashboard specification.
+- Git-friendly artifacts that can be code reviewed without opening a binary `.pbix`.
+
+## Semantic model
+
+```mermaid
+flowchart LR
+    Date[DimDate] --> Revenue[FactMonthlyRevenue]
+    Date --> Marketing[FactMarketing]
+    Date --> Targets[Targets]
+    Customer[DimCustomer] --> Revenue
+    Plan[DimPlan] --> Revenue
+    Region[DimRegion] --> Revenue
+```
+
+The model follows Microsoft's guidance for a [Power BI star schema](https://learn.microsoft.com/power-bi/guidance/star-schema):
+dimensions filter and group, while fact tables store consistently grained events and measures.
+
+## DAX examples
+
+```DAX
+NRR % =
+DIVIDE (
+    [Beginning MRR] + [Expansion MRR] - [Contraction MRR] - [Churn MRR],
+    [Beginning MRR]
+)
+
+Logo Churn % =
+DIVIDE ( [Churned Customers], [Beginning Customers] )
+
+Gross Margin % =
+DIVIDE ( [Gross Profit], [Revenue] )
+```
+
+The full catalog is available in [`dax/measures.dax`](dax/measures.dax). Column references are
+fully qualified and measure references are unqualified, following Microsoft's
+[DAX reference guidance](https://learn.microsoft.com/dax/best-practices/dax-column-measure-references).
+
+## Report pages
+
+| Page | Decision supported |
+|---|---|
+| Executive overview | Revenue trajectory, retention, margin and target performance |
+| Customer retention | Cohorts, churn risk and account health |
+| Acquisition efficiency | Funnel conversion, spend, CAC and LTV:CAC |
+| Operations and margin | Support demand, NPS and plan economics |
+
+The exact visuals, fields and formatting rules are documented in
+[`report/REPORT_SPEC.md`](report/REPORT_SPEC.md).
+
+## Repository structure
+
+```text
+.
+├── data/                       # Seven Power BI-ready CSV tables
+├── dax/measures.dax            # Explicit DAX measures
+├── model/relationships.md      # Cardinality and filter direction
+├── power-query/queries.pq      # Reusable M import patterns
+├── report/
+│   ├── REPORT_SPEC.md          # Four-page report design
+│   └── theme.json              # Power BI theme
+├── reports/
+│   └── saas-revenue-operations-powerbi.xlsx
+├── src/                        # Reproducible synthetic data generator
+├── tests/                      # Model and MRR bridge tests
+├── BUILD_IN_POWER_BI.md        # Desktop build instructions
+└── DATA_DICTIONARY.md
+```
+
+## Build the project
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m src.generate_data
+pytest -q
+```
+
+Then follow [`BUILD_IN_POWER_BI.md`](BUILD_IN_POWER_BI.md) to import the tables, create the
+relationships, add the measures and build the report pages. Power BI Desktop can also save a
+project as text-based PBIP files for source control; Microsoft documents that workflow in
+[Power BI Desktop projects](https://learn.microsoft.com/power-bi/developer/projects/projects-overview).
+
+The Excel analytical handoff is available at
+[`reports/saas-revenue-operations-powerbi.xlsx`](reports/saas-revenue-operations-powerbi.xlsx).
+
+## Quality controls
+
+- 5,308 customer-month revenue rows and 120 month-channel marketing rows.
+- Zero duplicate dimension keys.
+- Zero orphan customer, date, plan or region keys.
+- Maximum MRR bridge difference below €0.01.
+- Deterministic generation with seed `20260920`.
+- Automated tests for model integrity and first-month MRR classification.
+
+## Dataset disclosure
+
+All company and customer data are synthetic. The generator creates a realistic but intentionally
+challenging SaaS scenario for portfolio demonstration. It does not describe a real company and
+must not be used as a performance benchmark.
+
+## Author
+
+**Ignacio Díaz** — Data Analyst · Power BI · DAX · SQL · Python  
+[LinkedIn](https://www.linkedin.com/in/nachodiazgcom/) · [GitHub](https://github.com/Nchodiaz)
+

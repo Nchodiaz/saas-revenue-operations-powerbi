@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+assets/workbook-previews/
+work/
+
+# Power BI local cache and user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+

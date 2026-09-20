@@ -1,0 +1,14 @@
+{
+  "revenue_rows": 5308,
+  "marketing_rows": 120,
+  "duplicate_customer_keys": 0,
+  "duplicate_date_keys": 0,
+  "duplicate_plan_keys": 0,
+  "duplicate_region_keys": 0,
+  "orphan_customers": 0,
+  "orphan_dates": 0,
+  "orphan_plans": 0,
+  "orphan_regions": 0,
+  "max_mrr_movement_difference": 9.094947017729282e-13,
+  "customers": 480
+}

@@ -1,0 +1,4 @@
+PlanID,PlanName,BaseMRR,IncludedSeats,GrossMarginRate,SupportTier
+P01,Starter,220,8,0.74,Standard
+P02,Growth,760,30,0.79,Priority
+P03,Scale,2400,100,0.84,Dedicated

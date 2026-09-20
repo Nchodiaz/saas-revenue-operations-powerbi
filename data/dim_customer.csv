@@ -1,0 +1,481 @@
+CustomerID,CustomerName,Segment,Industry,AcquisitionChannel,AcquisitionDate,InitialPlanID,RegionID
+C0001,Northstar Account 001,Mid-Market,Technology,Organic,2024-11-01,P01,R02
+C0002,Northstar Account 002,Enterprise,Retail,Paid Search,2024-01-01,P03,R02
+C0003,Northstar Account 003,Mid-Market,Retail,Partners,2025-08-01,P02,R01
+C0004,Northstar Account 004,Mid-Market,Technology,Events,2024-02-01,P02,R02
+C0005,Northstar Account 005,Mid-Market,Healthcare,Organic,2025-05-01,P02,R03
+C0006,Northstar Account 006,Enterprise,Professional Services,Outbound,2024-10-01,P02,R05
+C0007,Northstar Account 007,Mid-Market,Professional Services,Paid Search,2025-07-01,P02,R01
+C0008,Northstar Account 008,SMB,Technology,Organic,2024-08-01,P01,R01
+C0009,Northstar Account 009,Mid-Market,Manufacturing,Outbound,2024-05-01,P02,R03
+C0010,Northstar Account 010,SMB,Professional Services,Paid Search,2025-07-01,P01,R05
+C0011,Northstar Account 011,Mid-Market,Technology,Outbound,2025-06-01,P02,R03
+C0012,Northstar Account 012,Mid-Market,Manufacturing,Organic,2025-04-01,P02,R01
+C0013,Northstar Account 013,SMB,Technology,Events,2024-07-01,P01,R04
+C0014,Northstar Account 014,SMB,Professional Services,Outbound,2024-12-01,P01,R05
+C0015,Northstar Account 015,Mid-Market,Healthcare,Organic,2024-07-01,P01,R05
+C0016,Northstar Account 016,SMB,Professional Services,Paid Search,2024-05-01,P02,R02
+C0017,Northstar Account 017,Enterprise,Healthcare,Partners,2024-09-01,P02,R05
+C0018,Northstar Account 018,SMB,Retail,Organic,2025-05-01,P01,R02
+C0019,Northstar Account 019,Mid-Market,Retail,Partners,2025-03-01,P02,R03
+C0020,Northstar Account 020,Mid-Market,Professional Services,Organic,2024-10-01,P03,R01
+C0021,Northstar Account 021,Mid-Market,Professional Services,Outbound,2025-04-01,P02,R02
+C0022,Northstar Account 022,Mid-Market,Retail,Paid Search,2024-06-01,P02,R05
+C0023,Northstar Account 023,Mid-Market,Manufacturing,Outbound,2024-09-01,P02,R04
+C0024,Northstar Account 024,SMB,Professional Services,Outbound,2024-05-01,P01,R01
+C0025,Northstar Account 025,SMB,Manufacturing,Outbound,2025-06-01,P01,R02
+C0026,Northstar Account 026,SMB,Retail,Partners,2024-08-01,P02,R05
+C0027,Northstar Account 027,Enterprise,Manufacturing,Paid Search,2024-03-01,P03,R03
+C0028,Northstar Account 028,Mid-Market,Professional Services,Events,2024-09-01,P02,R02
+C0029,Northstar Account 029,SMB,Retail,Organic,2025-04-01,P01,R04
+C0030,Northstar Account 030,SMB,Retail,Organic,2024-11-01,P01,R01
+C0031,Northstar Account 031,SMB,Technology,Events,2024-07-01,P01,R04
+C0032,Northstar Account 032,Enterprise,Manufacturing,Outbound,2025-07-01,P03,R05
+C0033,Northstar Account 033,SMB,Professional Services,Organic,2024-01-01,P01,R04
+C0034,Northstar Account 034,Enterprise,Technology,Paid Search,2024-03-01,P03,R01
+C0035,Northstar Account 035,SMB,Manufacturing,Partners,2025-08-01,P01,R01
+C0036,Northstar Account 036,SMB,Technology,Organic,2025-07-01,P01,R02
+C0037,Northstar Account 037,Mid-Market,Technology,Outbound,2025-02-01,P02,R05
+C0038,Northstar Account 038,SMB,Retail,Events,2025-03-01,P01,R01
+C0039,Northstar Account 039,Mid-Market,Manufacturing,Partners,2024-05-01,P02,R01
+C0040,Northstar Account 040,Mid-Market,Technology,Partners,2025-06-01,P02,R02
+C0041,Northstar Account 041,SMB,Technology,Events,2025-02-01,P01,R03
+C0042,Northstar Account 042,Enterprise,Technology,Partners,2024-02-01,P03,R03
+C0043,Northstar Account 043,SMB,Technology,Partners,2024-01-01,P01,R04
+C0044,Northstar Account 044,Mid-Market,Manufacturing,Partners,2025-07-01,P02,R02
+C0045,Northstar Account 045,Enterprise,Retail,Partners,2025-06-01,P02,R05
+C0046,Northstar Account 046,Mid-Market,Technology,Outbound,2024-01-01,P03,R01
+C0047,Northstar Account 047,Enterprise,Healthcare,Partners,2024-09-01,P03,R01
+C0048,Northstar Account 048,Enterprise,Retail,Partners,2024-10-01,P03,R04
+C0049,Northstar Account 049,Mid-Market,Professional Services,Partners,2024-05-01,P01,R04
+C0050,Northstar Account 050,SMB,Healthcare,Partners,2024-01-01,P01,R04
+C0051,Northstar Account 051,SMB,Manufacturing,Organic,2025-08-01,P01,R03
+C0052,Northstar Account 052,Mid-Market,Technology,Partners,2025-08-01,P01,R05
+C0053,Northstar Account 053,SMB,Professional Services,Outbound,2024-02-01,P02,R05
+C0054,Northstar Account 054,SMB,Professional Services,Outbound,2024-05-01,P01,R04
+C0055,Northstar Account 055,Mid-Market,Retail,Events,2025-07-01,P02,R01
+C0056,Northstar Account 056,Mid-Market,Technology,Organic,2024-02-01,P03,R02
+C0057,Northstar Account 057,Mid-Market,Professional Services,Paid Search,2024-09-01,P02,R05
+C0058,Northstar Account 058,Enterprise,Professional Services,Paid Search,2024-07-01,P03,R05
+C0059,Northstar Account 059,SMB,Retail,Organic,2024-03-01,P01,R05
+C0060,Northstar Account 060,SMB,Manufacturing,Outbound,2024-05-01,P02,R01
+C0061,Northstar Account 061,Mid-Market,Professional Services,Events,2024-06-01,P01,R05
+C0062,Northstar Account 062,Mid-Market,Technology,Organic,2024-02-01,P02,R02
+C0063,Northstar Account 063,Mid-Market,Manufacturing,Partners,2024-09-01,P02,R02
+C0064,Northstar Account 064,SMB,Manufacturing,Organic,2024-01-01,P01,R03
+C0065,Northstar Account 065,Mid-Market,Manufacturing,Organic,2024-06-01,P02,R05
+C0066,Northstar Account 066,SMB,Professional Services,Paid Search,2024-02-01,P02,R03
+C0067,Northstar Account 067,SMB,Technology,Organic,2025-05-01,P02,R02
+C0068,Northstar Account 068,SMB,Technology,Outbound,2024-10-01,P01,R02
+C0069,Northstar Account 069,Enterprise,Professional Services,Outbound,2024-09-01,P02,R04
+C0070,Northstar Account 070,Mid-Market,Technology,Paid Search,2024-04-01,P03,R03
+C0071,Northstar Account 071,Mid-Market,Technology,Organic,2024-12-01,P02,R01
+C0072,Northstar Account 072,SMB,Retail,Partners,2025-07-01,P03,R05
+C0073,Northstar Account 073,Mid-Market,Retail,Paid Search,2025-07-01,P03,R01
+C0074,Northstar Account 074,SMB,Manufacturing,Organic,2024-08-01,P01,R03
+C0075,Northstar Account 075,Mid-Market,Healthcare,Organic,2024-12-01,P02,R02
+C0076,Northstar Account 076,SMB,Professional Services,Paid Search,2025-04-01,P01,R01
+C0077,Northstar Account 077,Mid-Market,Healthcare,Partners,2024-07-01,P02,R03
+C0078,Northstar Account 078,Mid-Market,Retail,Outbound,2024-10-01,P03,R01
+C0079,Northstar Account 079,Mid-Market,Manufacturing,Organic,2025-07-01,P03,R02
+C0080,Northstar Account 080,Mid-Market,Retail,Partners,2024-07-01,P02,R01
+C0081,Northstar Account 081,SMB,Manufacturing,Outbound,2025-03-01,P01,R05
+C0082,Northstar Account 082,Mid-Market,Technology,Paid Search,2025-02-01,P03,R05
+C0083,Northstar Account 083,Mid-Market,Technology,Organic,2024-05-01,P03,R02
+C0084,Northstar Account 084,SMB,Retail,Outbound,2025-05-01,P01,R01
+C0085,Northstar Account 085,SMB,Technology,Events,2025-03-01,P02,R02
+C0086,Northstar Account 086,SMB,Manufacturing,Events,2025-04-01,P01,R05
+C0087,Northstar Account 087,SMB,Technology,Paid Search,2024-05-01,P01,R01
+C0088,Northstar Account 088,Mid-Market,Retail,Partners,2025-05-01,P02,R05
+C0089,Northstar Account 089,Mid-Market,Manufacturing,Paid Search,2025-07-01,P02,R01
+C0090,Northstar Account 090,Mid-Market,Manufacturing,Outbound,2025-07-01,P03,R04
+C0091,Northstar Account 091,Mid-Market,Technology,Organic,2024-03-01,P02,R01
+C0092,Northstar Account 092,Mid-Market,Healthcare,Partners,2024-12-01,P02,R05
+C0093,Northstar Account 093,Mid-Market,Professional Services,Events,2024-11-01,P02,R04
+C0094,Northstar Account 094,Enterprise,Technology,Events,2025-07-01,P03,R04
+C0095,Northstar Account 095,Enterprise,Technology,Outbound,2025-04-01,P03,R03
+C0096,Northstar Account 096,SMB,Manufacturing,Paid Search,2024-03-01,P01,R01
+C0097,Northstar Account 097,Mid-Market,Technology,Organic,2025-08-01,P02,R01
+C0098,Northstar Account 098,SMB,Technology,Partners,2025-01-01,P02,R04
+C0099,Northstar Account 099,SMB,Retail,Organic,2024-12-01,P01,R01
+C0100,Northstar Account 100,Enterprise,Technology,Partners,2025-02-01,P03,R01
+C0101,Northstar Account 101,SMB,Technology,Paid Search,2024-08-01,P03,R02
+C0102,Northstar Account 102,SMB,Healthcare,Outbound,2024-02-01,P01,R01
+C0103,Northstar Account 103,Enterprise,Retail,Outbound,2024-03-01,P03,R03
+C0104,Northstar Account 104,Enterprise,Healthcare,Outbound,2025-07-01,P03,R03
+C0105,Northstar Account 105,Mid-Market,Technology,Organic,2024-06-01,P03,R03
+C0106,Northstar Account 106,SMB,Retail,Paid Search,2024-02-01,P01,R05
+C0107,Northstar Account 107,SMB,Technology,Organic,2024-07-01,P01,R02
+C0108,Northstar Account 108,SMB,Technology,Partners,2024-06-01,P02,R01
+C0109,Northstar Account 109,SMB,Retail,Partners,2024-06-01,P01,R02
+C0110,Northstar Account 110,Mid-Market,Manufacturing,Outbound,2024-04-01,P03,R02
+C0111,Northstar Account 111,SMB,Technology,Partners,2024-09-01,P02,R03
+C0112,Northstar Account 112,SMB,Healthcare,Paid Search,2025-07-01,P03,R04
+C0113,Northstar Account 113,SMB,Manufacturing,Organic,2024-10-01,P02,R04
+C0114,Northstar Account 114,Mid-Market,Manufacturing,Organic,2024-03-01,P02,R05
+C0115,Northstar Account 115,Enterprise,Professional Services,Organic,2024-06-01,P03,R01
+C0116,Northstar Account 116,SMB,Healthcare,Paid Search,2024-09-01,P01,R03
+C0117,Northstar Account 117,Mid-Market,Retail,Partners,2024-05-01,P01,R03
+C0118,Northstar Account 118,Mid-Market,Healthcare,Organic,2024-12-01,P01,R04
+C0119,Northstar Account 119,Mid-Market,Retail,Events,2024-02-01,P02,R01
+C0120,Northstar Account 120,Mid-Market,Healthcare,Events,2024-10-01,P03,R01
+C0121,Northstar Account 121,SMB,Professional Services,Paid Search,2025-03-01,P01,R01
+C0122,Northstar Account 122,SMB,Professional Services,Partners,2025-07-01,P02,R01
+C0123,Northstar Account 123,SMB,Manufacturing,Partners,2025-05-01,P01,R02
+C0124,Northstar Account 124,Mid-Market,Healthcare,Partners,2024-04-01,P02,R03
+C0125,Northstar Account 125,SMB,Retail,Partners,2024-08-01,P03,R05
+C0126,Northstar Account 126,Mid-Market,Retail,Organic,2025-07-01,P02,R04
+C0127,Northstar Account 127,SMB,Retail,Paid Search,2025-07-01,P02,R02
+C0128,Northstar Account 128,Mid-Market,Manufacturing,Outbound,2025-05-01,P03,R02
+C0129,Northstar Account 129,SMB,Professional Services,Outbound,2024-08-01,P01,R03
+C0130,Northstar Account 130,SMB,Technology,Events,2025-05-01,P01,R01
+C0131,Northstar Account 131,Mid-Market,Healthcare,Outbound,2024-08-01,P02,R02
+C0132,Northstar Account 132,Mid-Market,Technology,Partners,2024-10-01,P02,R02
+C0133,Northstar Account 133,Enterprise,Technology,Partners,2024-05-01,P03,R02
+C0134,Northstar Account 134,SMB,Manufacturing,Partners,2025-04-01,P01,R03
+C0135,Northstar Account 135,SMB,Professional Services,Paid Search,2024-09-01,P01,R01
+C0136,Northstar Account 136,Mid-Market,Manufacturing,Partners,2024-09-01,P02,R01
+C0137,Northstar Account 137,SMB,Healthcare,Paid Search,2024-01-01,P03,R05
+C0138,Northstar Account 138,Mid-Market,Technology,Partners,2024-01-01,P02,R02
+C0139,Northstar Account 139,Mid-Market,Manufacturing,Partners,2024-01-01,P02,R01
+C0140,Northstar Account 140,SMB,Retail,Outbound,2025-03-01,P01,R05
+C0141,Northstar Account 141,Mid-Market,Professional Services,Partners,2024-12-01,P02,R05
+C0142,Northstar Account 142,Mid-Market,Technology,Paid Search,2025-02-01,P02,R04
+C0143,Northstar Account 143,Mid-Market,Healthcare,Organic,2025-02-01,P01,R01
+C0144,Northstar Account 144,SMB,Professional Services,Organic,2024-04-01,P02,R01
+C0145,Northstar Account 145,SMB,Retail,Outbound,2024-01-01,P01,R05
+C0146,Northstar Account 146,Enterprise,Retail,Partners,2024-02-01,P03,R03
+C0147,Northstar Account 147,Mid-Market,Professional Services,Organic,2024-06-01,P02,R05
+C0148,Northstar Account 148,SMB,Healthcare,Organic,2024-12-01,P02,R01
+C0149,Northstar Account 149,Mid-Market,Technology,Outbound,2024-08-01,P02,R03
+C0150,Northstar Account 150,SMB,Retail,Organic,2025-05-01,P02,R01
+C0151,Northstar Account 151,Enterprise,Technology,Paid Search,2024-01-01,P03,R02
+C0152,Northstar Account 152,Mid-Market,Professional Services,Organic,2024-03-01,P02,R02
+C0153,Northstar Account 153,SMB,Technology,Organic,2025-07-01,P01,R05
+C0154,Northstar Account 154,SMB,Technology,Paid Search,2025-05-01,P01,R03
+C0155,Northstar Account 155,SMB,Technology,Paid Search,2024-05-01,P01,R04
+C0156,Northstar Account 156,Enterprise,Retail,Outbound,2024-05-01,P03,R05
+C0157,Northstar Account 157,Enterprise,Healthcare,Outbound,2024-05-01,P02,R04
+C0158,Northstar Account 158,SMB,Healthcare,Partners,2024-10-01,P01,R02
+C0159,Northstar Account 159,SMB,Manufacturing,Paid Search,2024-10-01,P02,R01
+C0160,Northstar Account 160,SMB,Technology,Partners,2024-08-01,P01,R02
+C0161,Northstar Account 161,SMB,Technology,Organic,2024-09-01,P01,R02
+C0162,Northstar Account 162,Mid-Market,Technology,Paid Search,2025-06-01,P02,R04
+C0163,Northstar Account 163,SMB,Technology,Outbound,2024-03-01,P02,R01
+C0164,Northstar Account 164,Mid-Market,Professional Services,Partners,2025-01-01,P01,R05
+C0165,Northstar Account 165,Mid-Market,Professional Services,Partners,2024-03-01,P01,R04
+C0166,Northstar Account 166,SMB,Technology,Outbound,2025-07-01,P01,R05
+C0167,Northstar Account 167,Enterprise,Technology,Organic,2024-09-01,P02,R02
+C0168,Northstar Account 168,Mid-Market,Professional Services,Organic,2024-05-01,P02,R04
+C0169,Northstar Account 169,Enterprise,Technology,Outbound,2025-03-01,P03,R03
+C0170,Northstar Account 170,SMB,Manufacturing,Organic,2024-07-01,P01,R04
+C0171,Northstar Account 171,SMB,Professional Services,Paid Search,2025-03-01,P01,R01
+C0172,Northstar Account 172,SMB,Manufacturing,Paid Search,2024-02-01,P01,R04
+C0173,Northstar Account 173,Enterprise,Professional Services,Events,2024-01-01,P03,R05
+C0174,Northstar Account 174,Mid-Market,Technology,Organic,2025-06-01,P02,R03
+C0175,Northstar Account 175,Enterprise,Manufacturing,Organic,2024-07-01,P03,R05
+C0176,Northstar Account 176,SMB,Manufacturing,Partners,2025-07-01,P01,R01
+C0177,Northstar Account 177,SMB,Manufacturing,Organic,2024-11-01,P01,R04
+C0178,Northstar Account 178,SMB,Professional Services,Organic,2024-07-01,P01,R01
+C0179,Northstar Account 179,Mid-Market,Healthcare,Paid Search,2024-02-01,P02,R05
+C0180,Northstar Account 180,SMB,Technology,Events,2025-08-01,P01,R05
+C0181,Northstar Account 181,SMB,Technology,Organic,2025-03-01,P02,R01
+C0182,Northstar Account 182,SMB,Professional Services,Partners,2025-08-01,P01,R05
+C0183,Northstar Account 183,Mid-Market,Technology,Organic,2025-04-01,P02,R05
+C0184,Northstar Account 184,Mid-Market,Technology,Organic,2024-11-01,P02,R04
+C0185,Northstar Account 185,SMB,Professional Services,Paid Search,2025-08-01,P01,R04
+C0186,Northstar Account 186,SMB,Technology,Paid Search,2025-02-01,P02,R01
+C0187,Northstar Account 187,Mid-Market,Professional Services,Events,2024-03-01,P03,R01
+C0188,Northstar Account 188,Mid-Market,Retail,Outbound,2025-03-01,P02,R01
+C0189,Northstar Account 189,Mid-Market,Technology,Organic,2024-11-01,P02,R02
+C0190,Northstar Account 190,SMB,Retail,Paid Search,2024-09-01,P01,R02
+C0191,Northstar Account 191,Mid-Market,Technology,Outbound,2025-05-01,P02,R05
+C0192,Northstar Account 192,SMB,Manufacturing,Paid Search,2025-05-01,P01,R05
+C0193,Northstar Account 193,SMB,Manufacturing,Paid Search,2024-11-01,P01,R02
+C0194,Northstar Account 194,SMB,Technology,Outbound,2024-06-01,P01,R05
+C0195,Northstar Account 195,SMB,Technology,Paid Search,2024-04-01,P01,R04
+C0196,Northstar Account 196,Mid-Market,Retail,Outbound,2024-01-01,P02,R01
+C0197,Northstar Account 197,SMB,Retail,Outbound,2024-04-01,P01,R05
+C0198,Northstar Account 198,Mid-Market,Technology,Organic,2024-11-01,P02,R01
+C0199,Northstar Account 199,Mid-Market,Healthcare,Outbound,2025-04-01,P02,R01
+C0200,Northstar Account 200,SMB,Manufacturing,Events,2025-04-01,P01,R01
+C0201,Northstar Account 201,Mid-Market,Healthcare,Outbound,2024-09-01,P03,R01
+C0202,Northstar Account 202,Mid-Market,Professional Services,Outbound,2024-03-01,P02,R03
+C0203,Northstar Account 203,SMB,Manufacturing,Outbound,2024-06-01,P01,R02
+C0204,Northstar Account 204,Enterprise,Professional Services,Paid Search,2025-02-01,P03,R01
+C0205,Northstar Account 205,Mid-Market,Healthcare,Organic,2024-09-01,P02,R04
+C0206,Northstar Account 206,Mid-Market,Professional Services,Paid Search,2024-06-01,P02,R02
+C0207,Northstar Account 207,SMB,Healthcare,Partners,2024-09-01,P02,R01
+C0208,Northstar Account 208,Mid-Market,Technology,Partners,2024-04-01,P01,R05
+C0209,Northstar Account 209,Mid-Market,Retail,Outbound,2024-10-01,P02,R05
+C0210,Northstar Account 210,SMB,Professional Services,Organic,2024-02-01,P01,R03
+C0211,Northstar Account 211,SMB,Retail,Partners,2024-11-01,P02,R02
+C0212,Northstar Account 212,SMB,Technology,Organic,2024-07-01,P02,R01
+C0213,Northstar Account 213,Mid-Market,Retail,Paid Search,2025-06-01,P02,R01
+C0214,Northstar Account 214,Mid-Market,Retail,Events,2024-09-01,P03,R02
+C0215,Northstar Account 215,Mid-Market,Manufacturing,Organic,2024-05-01,P02,R02
+C0216,Northstar Account 216,Mid-Market,Retail,Paid Search,2025-01-01,P02,R01
+C0217,Northstar Account 217,Mid-Market,Technology,Outbound,2024-08-01,P01,R03
+C0218,Northstar Account 218,Mid-Market,Professional Services,Organic,2024-08-01,P02,R05
+C0219,Northstar Account 219,Mid-Market,Technology,Organic,2024-05-01,P02,R02
+C0220,Northstar Account 220,Enterprise,Technology,Partners,2024-07-01,P02,R01
+C0221,Northstar Account 221,Enterprise,Technology,Organic,2024-03-01,P03,R03
+C0222,Northstar Account 222,SMB,Professional Services,Paid Search,2024-03-01,P02,R05
+C0223,Northstar Account 223,Mid-Market,Technology,Paid Search,2024-04-01,P03,R05
+C0224,Northstar Account 224,Mid-Market,Healthcare,Events,2024-09-01,P02,R02
+C0225,Northstar Account 225,SMB,Manufacturing,Organic,2025-01-01,P01,R01
+C0226,Northstar Account 226,Mid-Market,Healthcare,Paid Search,2024-01-01,P01,R03
+C0227,Northstar Account 227,Mid-Market,Manufacturing,Paid Search,2025-06-01,P02,R02
+C0228,Northstar Account 228,SMB,Retail,Organic,2024-12-01,P01,R02
+C0229,Northstar Account 229,Mid-Market,Retail,Partners,2025-08-01,P02,R04
+C0230,Northstar Account 230,Enterprise,Manufacturing,Partners,2024-07-01,P03,R05
+C0231,Northstar Account 231,Mid-Market,Technology,Organic,2025-06-01,P02,R02
+C0232,Northstar Account 232,Mid-Market,Technology,Organic,2025-01-01,P01,R05
+C0233,Northstar Account 233,Mid-Market,Technology,Outbound,2024-03-01,P02,R02
+C0234,Northstar Account 234,Mid-Market,Professional Services,Partners,2025-06-01,P01,R05
+C0235,Northstar Account 235,SMB,Professional Services,Paid Search,2024-04-01,P02,R04
+C0236,Northstar Account 236,Enterprise,Professional Services,Paid Search,2024-11-01,P03,R03
+C0237,Northstar Account 237,Mid-Market,Manufacturing,Organic,2024-11-01,P01,R01
+C0238,Northstar Account 238,SMB,Healthcare,Outbound,2025-01-01,P01,R03
+C0239,Northstar Account 239,Mid-Market,Retail,Outbound,2025-05-01,P02,R01
+C0240,Northstar Account 240,Mid-Market,Manufacturing,Organic,2024-06-01,P02,R02
+C0241,Northstar Account 241,SMB,Manufacturing,Partners,2024-05-01,P02,R05
+C0242,Northstar Account 242,SMB,Retail,Paid Search,2024-02-01,P01,R04
+C0243,Northstar Account 243,Enterprise,Manufacturing,Organic,2025-05-01,P03,R02
+C0244,Northstar Account 244,SMB,Technology,Outbound,2024-09-01,P01,R02
+C0245,Northstar Account 245,Mid-Market,Retail,Outbound,2024-03-01,P01,R05
+C0246,Northstar Account 246,SMB,Manufacturing,Organic,2025-07-01,P01,R05
+C0247,Northstar Account 247,Mid-Market,Retail,Organic,2024-03-01,P01,R03
+C0248,Northstar Account 248,Mid-Market,Retail,Events,2025-03-01,P02,R04
+C0249,Northstar Account 249,SMB,Professional Services,Outbound,2024-01-01,P01,R04
+C0250,Northstar Account 250,SMB,Technology,Paid Search,2024-02-01,P01,R01
+C0251,Northstar Account 251,SMB,Retail,Paid Search,2024-05-01,P01,R01
+C0252,Northstar Account 252,Mid-Market,Technology,Partners,2024-09-01,P02,R05
+C0253,Northstar Account 253,SMB,Retail,Partners,2024-05-01,P01,R02
+C0254,Northstar Account 254,SMB,Professional Services,Paid Search,2025-08-01,P01,R01
+C0255,Northstar Account 255,SMB,Healthcare,Partners,2025-06-01,P01,R03
+C0256,Northstar Account 256,Mid-Market,Healthcare,Outbound,2024-04-01,P02,R03
+C0257,Northstar Account 257,Enterprise,Technology,Organic,2024-07-01,P03,R01
+C0258,Northstar Account 258,Mid-Market,Manufacturing,Organic,2025-04-01,P02,R03
+C0259,Northstar Account 259,SMB,Technology,Organic,2024-10-01,P01,R02
+C0260,Northstar Account 260,Mid-Market,Retail,Outbound,2025-07-01,P02,R01
+C0261,Northstar Account 261,SMB,Manufacturing,Paid Search,2024-09-01,P01,R05
+C0262,Northstar Account 262,Enterprise,Professional Services,Outbound,2024-05-01,P03,R01
+C0263,Northstar Account 263,SMB,Technology,Partners,2024-03-01,P01,R01
+C0264,Northstar Account 264,SMB,Professional Services,Partners,2024-03-01,P02,R01
+C0265,Northstar Account 265,SMB,Technology,Paid Search,2024-04-01,P02,R01
+C0266,Northstar Account 266,SMB,Professional Services,Paid Search,2024-08-01,P02,R01
+C0267,Northstar Account 267,SMB,Technology,Organic,2024-09-01,P01,R04
+C0268,Northstar Account 268,Enterprise,Retail,Organic,2024-01-01,P02,R05
+C0269,Northstar Account 269,Enterprise,Manufacturing,Outbound,2024-04-01,P03,R01
+C0270,Northstar Account 270,SMB,Retail,Partners,2024-12-01,P01,R05
+C0271,Northstar Account 271,SMB,Technology,Outbound,2024-09-01,P01,R03
+C0272,Northstar Account 272,SMB,Technology,Organic,2024-06-01,P01,R04
+C0273,Northstar Account 273,Enterprise,Technology,Paid Search,2024-11-01,P03,R01
+C0274,Northstar Account 274,SMB,Retail,Paid Search,2024-12-01,P01,R04
+C0275,Northstar Account 275,SMB,Manufacturing,Paid Search,2025-06-01,P01,R04
+C0276,Northstar Account 276,Enterprise,Manufacturing,Organic,2024-04-01,P03,R04
+C0277,Northstar Account 277,SMB,Healthcare,Outbound,2024-02-01,P01,R03
+C0278,Northstar Account 278,Enterprise,Technology,Partners,2025-07-01,P02,R05
+C0279,Northstar Account 279,SMB,Professional Services,Partners,2024-11-01,P01,R01
+C0280,Northstar Account 280,Mid-Market,Retail,Partners,2024-06-01,P02,R03
+C0281,Northstar Account 281,Enterprise,Professional Services,Partners,2024-10-01,P03,R03
+C0282,Northstar Account 282,SMB,Manufacturing,Organic,2025-01-01,P02,R04
+C0283,Northstar Account 283,Mid-Market,Technology,Outbound,2025-05-01,P03,R04
+C0284,Northstar Account 284,SMB,Retail,Paid Search,2024-10-01,P01,R02
+C0285,Northstar Account 285,SMB,Professional Services,Events,2024-11-01,P01,R03
+C0286,Northstar Account 286,Enterprise,Professional Services,Organic,2025-01-01,P03,R01
+C0287,Northstar Account 287,Mid-Market,Manufacturing,Organic,2024-01-01,P02,R02
+C0288,Northstar Account 288,SMB,Retail,Paid Search,2024-06-01,P02,R05
+C0289,Northstar Account 289,Enterprise,Retail,Paid Search,2024-10-01,P02,R03
+C0290,Northstar Account 290,Mid-Market,Manufacturing,Organic,2025-04-01,P02,R03
+C0291,Northstar Account 291,SMB,Technology,Paid Search,2024-01-01,P02,R01
+C0292,Northstar Account 292,Enterprise,Professional Services,Partners,2024-05-01,P03,R02
+C0293,Northstar Account 293,SMB,Manufacturing,Organic,2025-03-01,P01,R04
+C0294,Northstar Account 294,SMB,Retail,Paid Search,2024-08-01,P01,R05
+C0295,Northstar Account 295,SMB,Professional Services,Organic,2025-02-01,P01,R05
+C0296,Northstar Account 296,SMB,Manufacturing,Outbound,2025-07-01,P01,R04
+C0297,Northstar Account 297,Mid-Market,Professional Services,Paid Search,2024-06-01,P03,R01
+C0298,Northstar Account 298,Mid-Market,Professional Services,Partners,2025-08-01,P02,R03
+C0299,Northstar Account 299,SMB,Retail,Outbound,2025-03-01,P01,R01
+C0300,Northstar Account 300,Mid-Market,Retail,Events,2024-04-01,P03,R02
+C0301,Northstar Account 301,Mid-Market,Retail,Organic,2024-05-01,P01,R04
+C0302,Northstar Account 302,SMB,Professional Services,Events,2025-03-01,P01,R01
+C0303,Northstar Account 303,SMB,Professional Services,Outbound,2024-01-01,P01,R01
+C0304,Northstar Account 304,Mid-Market,Retail,Outbound,2024-04-01,P02,R03
+C0305,Northstar Account 305,Enterprise,Technology,Outbound,2024-04-01,P03,R04
+C0306,Northstar Account 306,Mid-Market,Technology,Outbound,2024-06-01,P02,R02
+C0307,Northstar Account 307,SMB,Retail,Partners,2025-01-01,P01,R03
+C0308,Northstar Account 308,SMB,Retail,Paid Search,2025-06-01,P01,R02
+C0309,Northstar Account 309,SMB,Healthcare,Partners,2025-02-01,P02,R02
+C0310,Northstar Account 310,Mid-Market,Technology,Paid Search,2024-09-01,P02,R01
+C0311,Northstar Account 311,SMB,Technology,Organic,2024-08-01,P01,R01
+C0312,Northstar Account 312,SMB,Healthcare,Outbound,2024-07-01,P01,R05
+C0313,Northstar Account 313,SMB,Healthcare,Partners,2024-11-01,P01,R05
+C0314,Northstar Account 314,SMB,Professional Services,Partners,2024-05-01,P02,R03
+C0315,Northstar Account 315,Mid-Market,Technology,Organic,2024-06-01,P02,R02
+C0316,Northstar Account 316,SMB,Professional Services,Outbound,2024-02-01,P01,R01
+C0317,Northstar Account 317,SMB,Healthcare,Organic,2024-12-01,P01,R04
+C0318,Northstar Account 318,SMB,Professional Services,Organic,2024-08-01,P01,R04
+C0319,Northstar Account 319,Mid-Market,Healthcare,Organic,2024-08-01,P02,R02
+C0320,Northstar Account 320,Mid-Market,Technology,Paid Search,2025-08-01,P02,R02
+C0321,Northstar Account 321,Mid-Market,Professional Services,Paid Search,2024-03-01,P02,R04
+C0322,Northstar Account 322,SMB,Technology,Paid Search,2024-04-01,P01,R01
+C0323,Northstar Account 323,SMB,Technology,Outbound,2024-05-01,P01,R01
+C0324,Northstar Account 324,Mid-Market,Professional Services,Partners,2025-04-01,P02,R01
+C0325,Northstar Account 325,Mid-Market,Retail,Partners,2025-06-01,P02,R03
+C0326,Northstar Account 326,Mid-Market,Retail,Outbound,2025-07-01,P01,R03
+C0327,Northstar Account 327,SMB,Professional Services,Partners,2025-04-01,P02,R01
+C0328,Northstar Account 328,Mid-Market,Technology,Outbound,2025-08-01,P03,R01
+C0329,Northstar Account 329,SMB,Manufacturing,Organic,2024-07-01,P01,R05
+C0330,Northstar Account 330,Mid-Market,Technology,Paid Search,2025-08-01,P02,R01
+C0331,Northstar Account 331,Enterprise,Technology,Events,2024-02-01,P03,R01
+C0332,Northstar Account 332,SMB,Technology,Outbound,2025-07-01,P01,R04
+C0333,Northstar Account 333,SMB,Technology,Paid Search,2024-05-01,P02,R01
+C0334,Northstar Account 334,SMB,Technology,Organic,2024-08-01,P01,R02
+C0335,Northstar Account 335,SMB,Professional Services,Paid Search,2024-03-01,P01,R01
+C0336,Northstar Account 336,SMB,Technology,Organic,2024-05-01,P02,R05
+C0337,Northstar Account 337,Mid-Market,Healthcare,Partners,2025-01-01,P02,R05
+C0338,Northstar Account 338,SMB,Healthcare,Partners,2024-11-01,P01,R03
+C0339,Northstar Account 339,SMB,Technology,Partners,2024-09-01,P02,R02
+C0340,Northstar Account 340,Mid-Market,Retail,Events,2024-04-01,P03,R01
+C0341,Northstar Account 341,Mid-Market,Healthcare,Paid Search,2024-08-01,P02,R04
+C0342,Northstar Account 342,SMB,Healthcare,Events,2025-04-01,P01,R01
+C0343,Northstar Account 343,Mid-Market,Technology,Outbound,2024-04-01,P02,R02
+C0344,Northstar Account 344,SMB,Healthcare,Partners,2025-05-01,P01,R01
+C0345,Northstar Account 345,SMB,Healthcare,Paid Search,2025-05-01,P02,R03
+C0346,Northstar Account 346,SMB,Healthcare,Paid Search,2025-07-01,P01,R01
+C0347,Northstar Account 347,Mid-Market,Professional Services,Paid Search,2024-06-01,P02,R05
+C0348,Northstar Account 348,Enterprise,Professional Services,Organic,2024-01-01,P03,R03
+C0349,Northstar Account 349,SMB,Manufacturing,Outbound,2024-04-01,P01,R02
+C0350,Northstar Account 350,Mid-Market,Retail,Organic,2025-03-01,P02,R05
+C0351,Northstar Account 351,SMB,Healthcare,Organic,2025-04-01,P02,R01
+C0352,Northstar Account 352,Mid-Market,Technology,Paid Search,2024-04-01,P02,R02
+C0353,Northstar Account 353,SMB,Professional Services,Paid Search,2025-02-01,P01,R03
+C0354,Northstar Account 354,SMB,Technology,Partners,2024-02-01,P01,R03
+C0355,Northstar Account 355,SMB,Retail,Events,2024-08-01,P01,R05
+C0356,Northstar Account 356,SMB,Retail,Organic,2025-01-01,P01,R03
+C0357,Northstar Account 357,Mid-Market,Technology,Events,2024-07-01,P02,R03
+C0358,Northstar Account 358,SMB,Healthcare,Outbound,2024-03-01,P02,R02
+C0359,Northstar Account 359,Mid-Market,Manufacturing,Outbound,2024-05-01,P03,R01
+C0360,Northstar Account 360,Enterprise,Technology,Partners,2024-03-01,P03,R01
+C0361,Northstar Account 361,Mid-Market,Technology,Outbound,2024-12-01,P02,R04
+C0362,Northstar Account 362,SMB,Retail,Organic,2024-07-01,P01,R01
+C0363,Northstar Account 363,SMB,Healthcare,Outbound,2024-08-01,P01,R02
+C0364,Northstar Account 364,Enterprise,Manufacturing,Partners,2024-08-01,P02,R05
+C0365,Northstar Account 365,Mid-Market,Professional Services,Outbound,2025-07-01,P02,R05
+C0366,Northstar Account 366,Mid-Market,Technology,Partners,2025-03-01,P02,R01
+C0367,Northstar Account 367,Enterprise,Healthcare,Events,2024-10-01,P02,R01
+C0368,Northstar Account 368,SMB,Manufacturing,Outbound,2024-09-01,P01,R01
+C0369,Northstar Account 369,Enterprise,Manufacturing,Organic,2024-09-01,P03,R03
+C0370,Northstar Account 370,SMB,Healthcare,Paid Search,2025-01-01,P01,R01
+C0371,Northstar Account 371,SMB,Retail,Outbound,2025-03-01,P01,R04
+C0372,Northstar Account 372,Mid-Market,Healthcare,Outbound,2025-01-01,P03,R05
+C0373,Northstar Account 373,Mid-Market,Technology,Outbound,2024-05-01,P02,R01
+C0374,Northstar Account 374,SMB,Manufacturing,Organic,2024-07-01,P01,R01
+C0375,Northstar Account 375,Mid-Market,Professional Services,Paid Search,2024-12-01,P02,R05
+C0376,Northstar Account 376,Mid-Market,Professional Services,Paid Search,2024-04-01,P02,R01
+C0377,Northstar Account 377,Enterprise,Professional Services,Paid Search,2024-07-01,P02,R03
+C0378,Northstar Account 378,SMB,Technology,Organic,2025-05-01,P02,R04
+C0379,Northstar Account 379,Mid-Market,Retail,Paid Search,2024-08-01,P02,R03
+C0380,Northstar Account 380,SMB,Retail,Organic,2024-11-01,P01,R01
+C0381,Northstar Account 381,Mid-Market,Retail,Paid Search,2024-04-01,P02,R05
+C0382,Northstar Account 382,SMB,Technology,Organic,2025-01-01,P01,R02
+C0383,Northstar Account 383,Mid-Market,Professional Services,Events,2024-12-01,P01,R04
+C0384,Northstar Account 384,Mid-Market,Professional Services,Organic,2024-11-01,P02,R04
+C0385,Northstar Account 385,Mid-Market,Technology,Events,2025-05-01,P02,R03
+C0386,Northstar Account 386,Mid-Market,Technology,Paid Search,2025-05-01,P02,R04
+C0387,Northstar Account 387,SMB,Healthcare,Outbound,2024-09-01,P01,R04
+C0388,Northstar Account 388,SMB,Technology,Paid Search,2024-12-01,P01,R01
+C0389,Northstar Account 389,SMB,Manufacturing,Outbound,2024-07-01,P01,R03
+C0390,Northstar Account 390,SMB,Healthcare,Paid Search,2024-11-01,P02,R05
+C0391,Northstar Account 391,SMB,Professional Services,Outbound,2025-02-01,P01,R04
+C0392,Northstar Account 392,Enterprise,Retail,Organic,2024-06-01,P03,R01
+C0393,Northstar Account 393,Enterprise,Retail,Outbound,2025-03-01,P03,R05
+C0394,Northstar Account 394,SMB,Professional Services,Organic,2024-04-01,P02,R03
+C0395,Northstar Account 395,Mid-Market,Professional Services,Partners,2024-10-01,P02,R05
+C0396,Northstar Account 396,Enterprise,Technology,Paid Search,2025-07-01,P03,R03
+C0397,Northstar Account 397,SMB,Manufacturing,Partners,2025-06-01,P01,R01
+C0398,Northstar Account 398,SMB,Healthcare,Paid Search,2024-04-01,P01,R03
+C0399,Northstar Account 399,SMB,Retail,Organic,2025-05-01,P02,R01
+C0400,Northstar Account 400,SMB,Manufacturing,Events,2024-01-01,P01,R01
+C0401,Northstar Account 401,Enterprise,Healthcare,Paid Search,2024-05-01,P02,R05
+C0402,Northstar Account 402,SMB,Healthcare,Organic,2025-04-01,P01,R03
+C0403,Northstar Account 403,Mid-Market,Manufacturing,Outbound,2025-08-01,P02,R02
+C0404,Northstar Account 404,SMB,Technology,Paid Search,2024-05-01,P01,R05
+C0405,Northstar Account 405,SMB,Retail,Events,2025-06-01,P02,R01
+C0406,Northstar Account 406,SMB,Retail,Organic,2024-06-01,P02,R03
+C0407,Northstar Account 407,SMB,Professional Services,Organic,2025-07-01,P02,R05
+C0408,Northstar Account 408,Mid-Market,Retail,Partners,2024-08-01,P02,R01
+C0409,Northstar Account 409,SMB,Technology,Organic,2024-06-01,P02,R04
+C0410,Northstar Account 410,SMB,Manufacturing,Organic,2024-04-01,P01,R01
+C0411,Northstar Account 411,SMB,Technology,Paid Search,2024-04-01,P01,R04
+C0412,Northstar Account 412,SMB,Healthcare,Outbound,2025-05-01,P01,R04
+C0413,Northstar Account 413,SMB,Healthcare,Organic,2024-03-01,P01,R01
+C0414,Northstar Account 414,SMB,Technology,Outbound,2025-04-01,P01,R01
+C0415,Northstar Account 415,SMB,Technology,Paid Search,2025-08-01,P01,R04
+C0416,Northstar Account 416,Mid-Market,Technology,Outbound,2024-05-01,P02,R01
+C0417,Northstar Account 417,Mid-Market,Retail,Outbound,2025-04-01,P02,R05
+C0418,Northstar Account 418,Mid-Market,Retail,Partners,2024-09-01,P02,R02
+C0419,Northstar Account 419,SMB,Technology,Organic,2024-01-01,P01,R05
+C0420,Northstar Account 420,Mid-Market,Technology,Paid Search,2025-07-01,P02,R04
+C0421,Northstar Account 421,SMB,Manufacturing,Paid Search,2024-12-01,P01,R05
+C0422,Northstar Account 422,Mid-Market,Professional Services,Paid Search,2025-02-01,P02,R02
+C0423,Northstar Account 423,SMB,Professional Services,Outbound,2025-08-01,P01,R01
+C0424,Northstar Account 424,Mid-Market,Retail,Outbound,2025-05-01,P02,R03
+C0425,Northstar Account 425,SMB,Technology,Outbound,2025-08-01,P01,R02
+C0426,Northstar Account 426,SMB,Technology,Partners,2025-01-01,P01,R01
+C0427,Northstar Account 427,Mid-Market,Technology,Outbound,2024-04-01,P02,R03
+C0428,Northstar Account 428,Mid-Market,Professional Services,Organic,2024-01-01,P03,R03
+C0429,Northstar Account 429,Mid-Market,Professional Services,Outbound,2025-04-01,P02,R01
+C0430,Northstar Account 430,SMB,Technology,Organic,2024-04-01,P02,R04
+C0431,Northstar Account 431,Mid-Market,Technology,Paid Search,2024-12-01,P02,R02
+C0432,Northstar Account 432,Mid-Market,Technology,Partners,2024-07-01,P02,R03
+C0433,Northstar Account 433,SMB,Professional Services,Outbound,2025-08-01,P02,R02
+C0434,Northstar Account 434,SMB,Technology,Partners,2024-07-01,P01,R04
+C0435,Northstar Account 435,SMB,Retail,Outbound,2024-03-01,P01,R05
+C0436,Northstar Account 436,Enterprise,Manufacturing,Organic,2024-11-01,P02,R05
+C0437,Northstar Account 437,Enterprise,Healthcare,Paid Search,2024-05-01,P03,R01
+C0438,Northstar Account 438,SMB,Retail,Outbound,2024-07-01,P02,R03
+C0439,Northstar Account 439,SMB,Manufacturing,Partners,2025-08-01,P01,R02
+C0440,Northstar Account 440,SMB,Retail,Organic,2024-10-01,P02,R02
+C0441,Northstar Account 441,SMB,Technology,Outbound,2025-02-01,P02,R02
+C0442,Northstar Account 442,SMB,Retail,Partners,2024-08-01,P01,R05
+C0443,Northstar Account 443,Mid-Market,Technology,Paid Search,2024-05-01,P02,R03
+C0444,Northstar Account 444,Mid-Market,Retail,Organic,2024-08-01,P02,R01
+C0445,Northstar Account 445,Enterprise,Manufacturing,Organic,2025-03-01,P02,R05
+C0446,Northstar Account 446,SMB,Healthcare,Outbound,2025-02-01,P02,R04
+C0447,Northstar Account 447,Mid-Market,Technology,Partners,2025-01-01,P02,R01
+C0448,Northstar Account 448,Mid-Market,Healthcare,Paid Search,2024-06-01,P02,R05
+C0449,Northstar Account 449,Enterprise,Professional Services,Organic,2024-04-01,P03,R05
+C0450,Northstar Account 450,SMB,Manufacturing,Events,2025-05-01,P01,R05
+C0451,Northstar Account 451,SMB,Manufacturing,Partners,2024-12-01,P01,R01
+C0452,Northstar Account 452,SMB,Technology,Paid Search,2025-04-01,P01,R05
+C0453,Northstar Account 453,SMB,Manufacturing,Events,2024-07-01,P01,R05
+C0454,Northstar Account 454,Mid-Market,Manufacturing,Paid Search,2025-05-01,P02,R03
+C0455,Northstar Account 455,SMB,Technology,Partners,2024-03-01,P01,R01
+C0456,Northstar Account 456,SMB,Healthcare,Paid Search,2024-11-01,P01,R03
+C0457,Northstar Account 457,SMB,Retail,Paid Search,2024-10-01,P02,R05
+C0458,Northstar Account 458,SMB,Healthcare,Events,2025-04-01,P01,R01
+C0459,Northstar Account 459,SMB,Manufacturing,Partners,2025-02-01,P01,R05
+C0460,Northstar Account 460,SMB,Manufacturing,Partners,2024-11-01,P02,R03
+C0461,Northstar Account 461,SMB,Technology,Events,2025-04-01,P01,R04
+C0462,Northstar Account 462,SMB,Technology,Organic,2024-07-01,P01,R04
+C0463,Northstar Account 463,SMB,Manufacturing,Organic,2024-06-01,P03,R02
+C0464,Northstar Account 464,Enterprise,Professional Services,Paid Search,2024-10-01,P03,R05
+C0465,Northstar Account 465,SMB,Technology,Organic,2024-05-01,P02,R01
+C0466,Northstar Account 466,Enterprise,Professional Services,Organic,2024-09-01,P03,R04
+C0467,Northstar Account 467,SMB,Healthcare,Events,2024-09-01,P01,R02
+C0468,Northstar Account 468,SMB,Professional Services,Organic,2024-08-01,P01,R05
+C0469,Northstar Account 469,SMB,Technology,Partners,2024-12-01,P02,R01
+C0470,Northstar Account 470,SMB,Retail,Paid Search,2024-11-01,P01,R05
+C0471,Northstar Account 471,Mid-Market,Retail,Events,2025-08-01,P02,R05
+C0472,Northstar Account 472,Enterprise,Technology,Outbound,2025-06-01,P03,R01
+C0473,Northstar Account 473,SMB,Professional Services,Outbound,2024-07-01,P02,R02
+C0474,Northstar Account 474,Enterprise,Retail,Paid Search,2025-03-01,P03,R04
+C0475,Northstar Account 475,SMB,Technology,Partners,2024-03-01,P01,R03
+C0476,Northstar Account 476,SMB,Technology,Organic,2025-03-01,P01,R03
+C0477,Northstar Account 477,Enterprise,Technology,Paid Search,2025-07-01,P03,R05
+C0478,Northstar Account 478,SMB,Healthcare,Paid Search,2024-03-01,P02,R04
+C0479,Northstar Account 479,Enterprise,Technology,Organic,2024-09-01,P03,R03
+C0480,Northstar Account 480,Mid-Market,Professional Services,Organic,2025-08-01,P02,R02
