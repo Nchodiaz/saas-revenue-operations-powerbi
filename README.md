@@ -161,7 +161,7 @@ must not be used as a performance benchmark.
 
 ## Author
 
-**Ignacio Díaz Guidet** — Junior Data Analyst · Power BI · DAX · SQL · Python
+**Ignacio Díaz Guidet** — Data Analyst · Power BI · DAX · SQL · Python
 
 [LinkedIn](https://www.linkedin.com/in/nachodiazg/) · [GitHub](https://github.com/Nchodiaz)
 
