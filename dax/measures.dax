@@ -140,8 +140,15 @@ RETURN
         [Logo Churn %]
     )
 
+// Company-wide, single-month unit-economics proxy, not realized cohort LTV.
+// Suppress the ratio when revenue and acquisition denominators cannot be aligned.
 LTV to CAC =
-DIVIDE ( [LTV], [CAC] )
+IF (
+    HASONEVALUE ( DimDate[MonthStart] )
+        && NOT ( ISFILTERED ( DimCustomer ) || ISFILTERED ( DimPlan ) || ISFILTERED ( DimRegion ) )
+        && NOT ( ISFILTERED ( FactMarketing ) || ISFILTERED ( FactMonthlyRevenue ) ),
+    DIVIDE ( [LTV], [CAC] )
+)
 
 // Target measures
 MRR Target =

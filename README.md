@@ -13,8 +13,9 @@ efficiency in one semantic model.
 
 ## Business scenario
 
-Leadership needs to understand why recurring revenue stopped growing even though the company
-continues to acquire customers. The report is designed to answer four questions:
+Leadership needs to understand why recurring revenue stopped growing, distinguish retention pressure
+from the cessation of new acquisition in the synthetic scenario, and compare acquisition channels
+when marketing activity exists. The report is designed to answer four questions:
 
 1. Is MRR growth coming from acquisition or expansion?
 2. Are churn and contraction eroding the installed base?
@@ -36,13 +37,17 @@ December 2025 closes with the following results:
 | MRR growth vs. Dec 2024 | **1.1%** |
 | MRR target attainment | **85.0%** |
 
-The model shows a retention problem rather than an acquisition problem. Expansion MRR does not
-offset contraction and churn, December target attainment falls to 85.0%, and MRR ends only 1.1%
-above the prior year. The recommended order of operations is:
+Expansion MRR does not offset contraction and churn, December target attainment falls to 85.0%,
+and MRR ends only 1.1% above the prior year. New acquisition also stops after August 2025 by
+construction of the synthetic dataset: spend, leads, SQLs and marketing new customers are all zero
+in September–December. December therefore reflects both retention pressure and an acquisition
+cutoff; the data do not establish that retention alone caused the slowdown.
 
 1. Investigate churn by plan, segment, support load and NPS.
-2. Build a customer-success intervention for high-MRR accounts with deteriorating service signals.
-3. Reassess acquisition growth only after NRR returns above 100%.
+2. Prioritize a customer-success intervention for high-MRR accounts with deteriorating service signals.
+3. Separately assess acquisition efficiency using an active acquisition month. August 2025, the last
+   such month, has €15,090.34 in spend, 287 leads, 83 SQLs, 22 new customers and €685.92 CAC.
+   December CAC is undefined (blank), not zero.
 
 ## What this project demonstrates
 
@@ -56,7 +61,7 @@ above the prior year. The recommended order of operations is:
 
 ## Semantic model
 
-MRR/ARR and retention are latest-visible-month snapshots; recognized revenue and marketing spend are additive. Global targets cannot be compared to region/plan/customer slices. See [model relationships and filter rules](model/relationships.md).
+MRR/ARR and retention are latest-visible-month snapshots; recognized revenue and marketing spend are additive. Global targets cannot be compared to region/plan/customer slices. LTV:CAC is a company-wide, single-month proxy, blank outside a comparable context; it is not realized cohort LTV. See [model relationships and filter rules](model/relationships.md).
 
 ```mermaid
 flowchart LR
@@ -97,7 +102,7 @@ fully qualified and measure references are unqualified, following Microsoft's
 |---|---|
 | Executive overview | Revenue trajectory, retention, margin and target performance |
 | Customer retention | Cohorts, churn risk and account health |
-| Acquisition efficiency | Funnel conversion, spend, CAC and LTV:CAC |
+| Acquisition efficiency | Funnel conversion, spend, CAC and contextual LTV:CAC (August 2025 default) |
 | Operations and margin | Support demand, NPS and plan economics |
 
 The exact visuals, fields and formatting rules are documented in

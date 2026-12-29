@@ -2,12 +2,12 @@
 
 ## Page 1 — Executive overview
 
-- Slicers: month, region, segment and plan. Use a single-month selection by default; if several months are selected, recurring-revenue snapshots and the MRR bridge describe the latest selected month. Global target comparisons are blank under region, segment or plan filters.
+- Slicers: month, region, segment and plan. Default to December 2025; if several months are selected, recurring-revenue snapshots and the MRR bridge describe the latest selected month. Global target comparisons are blank under region, segment or plan filters.
 - Cards: MRR, ARR, NRR, logo churn, gross margin and MRR target attainment.
 - Line chart: MRR and MRR target by month.
 - Waterfall: New MRR + Expansion MRR − Contraction MRR − Churn MRR.
 - Bar chart: MRR by region.
-- Narrative: strongest driver, target gap and retention risk.
+- Narrative: target gap, retention pressure and the synthetic acquisition cutoff after August. Do not attribute the December slowdown solely to retention.
 
 ## Page 2 — Customer retention
 
@@ -20,7 +20,8 @@
 
 The marketing fact has month-channel grain; it has no customer, plan or region relationship. Use month/channel context on this page and do not imply segment-level acquisition costs.
 
-- Cards: marketing spend, new customers, CAC and LTV:CAC.
+- Default to August 2025, the last active acquisition month. September–December have zero acquisition activity by construction; CAC should be blank when no new customers exist.
+- Cards: marketing spend, new customers, CAC and a company-wide single-month LTV:CAC proxy. The ratio is blank for multi-month, channel, customer, plan or region filters; do not present channel-specific or realized cohort LTV.
 - Funnel: leads → sales-qualified leads → new customers.
 - Combo chart: spend and new customers by month.
 - Bar chart: CAC by acquisition channel.
