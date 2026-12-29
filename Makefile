@@ -10,5 +10,5 @@ test:
 	pytest -q
 
 preview:
-	python -m src.create_preview
+	python -m src.portfolio_assets
 

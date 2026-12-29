@@ -2,7 +2,7 @@
 
 ## Page 1 — Executive overview
 
-- Slicers: month, region, segment and plan.
+- Slicers: month, region, segment and plan. Use a single-month selection by default; if several months are selected, recurring-revenue snapshots and the MRR bridge describe the latest selected month. Global target comparisons are blank under region, segment or plan filters.
 - Cards: MRR, ARR, NRR, logo churn, gross margin and MRR target attainment.
 - Line chart: MRR and MRR target by month.
 - Waterfall: New MRR + Expansion MRR − Contraction MRR − Churn MRR.
@@ -17,6 +17,8 @@
 - Table: accounts with high MRR, high support volume and below-average NPS.
 
 ## Page 3 — Acquisition efficiency
+
+The marketing fact has month-channel grain; it has no customer, plan or region relationship. Use month/channel context on this page and do not imply segment-level acquisition costs.
 
 - Cards: marketing spend, new customers, CAC and LTV:CAC.
 - Funnel: leads → sales-qualified leads → new customers.

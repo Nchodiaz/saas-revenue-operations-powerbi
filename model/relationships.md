@@ -11,6 +11,7 @@ All relationships use single-direction filtering from dimension to fact.
 | `DimPlan[PlanID]` | 1:* | `FactMonthlyRevenue[PlanID]` | Yes |
 | `DimRegion[RegionID]` | 1:* | `FactMonthlyRevenue[RegionID]` | Yes |
 
-Mark `DimDate` as the date table using `DimDate[MonthStart]`. Sort `DimDate[MonthName]` by
-`DimDate[MonthNumber]`. Hide all surrogate keys from report view.
+`DimDate` is a month-grain dimension (one row per month), not a contiguous daily calendar. Do **not** mark it as a Power BI date table or use daily classic time intelligence. `MRR Previous Month` explicitly filters the preceding calendar month. Sort `DimDate[MonthName]` by `DimDate[MonthNumber]`; use `YearMonth` on multi-year axes. Hide surrogate keys.
+
+Revenue facts are customer-month grain, marketing facts are month-channel grain, and targets are global month grain. Customer, plan and region do not filter marketing or targets. Target measures return blank for those dimensional filters; do not compare a filtered segment against a global target. Use date/channel filtering only on the acquisition page. For multi-month selections, MRR, ARR, the MRR bridge, active/customer movement counts, NRR, GRR and logo churn describe the latest visible month; recognized revenue, gross profit and marketing spend remain additive over the selected months.
 

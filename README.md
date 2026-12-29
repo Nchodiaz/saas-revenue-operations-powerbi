@@ -5,11 +5,11 @@
 [![Model](https://img.shields.io/badge/model-star%20schema-0F766E)](model/relationships.md)
 [![Tests](https://img.shields.io/badge/model%20checks-passing-047857)](#quality-controls)
 
-A source-controlled Power BI case study for a fictional B2B SaaS company. It combines
+A source-controlled Power BI semantic-model and report-design case study for a fictional B2B SaaS company. **The included PNG is an analytical preview, not a screenshot of a native Power BI report. A `.pbix` is not included.** It combines
 subscription revenue, customer retention, profitability, support operations and acquisition
 efficiency in one semantic model.
 
-![Executive dashboard](assets/dashboard-preview.png)
+![Executive dashboard design preview](assets/dashboard-preview.png)
 
 ## Business scenario
 
@@ -55,6 +55,8 @@ above the prior year. The recommended order of operations is:
 - Git-friendly artifacts that can be code reviewed without opening a binary `.pbix`.
 
 ## Semantic model
+
+MRR/ARR and retention are latest-visible-month snapshots; recognized revenue and marketing spend are additive. Global targets cannot be compared to region/plan/customer slices. See [model relationships and filter rules](model/relationships.md).
 
 ```mermaid
 flowchart LR
@@ -141,6 +143,9 @@ The Excel analytical handoff is available at
 
 ## Quality controls
 
+**Reproduced 29 December 2026:** both Python tests passed, the synthetic data generator reproduced the committed CSV data, and the 5,308 customer-month rows reconcile to December MRR €264,133.24 and ARR €3,169,598.88. The DAX source was reviewed for correct monthly snapshot grain; native Desktop execution is still required as described in [the build guide](BUILD_IN_POWER_BI.md).
+
+
 - 5,308 customer-month revenue rows and 120 month-channel marketing rows.
 - Zero duplicate dimension keys.
 - Zero orphan customer, date, plan or region keys.
@@ -156,6 +161,7 @@ must not be used as a performance benchmark.
 
 ## Author
 
-**Ignacio Díaz** — Data Analyst · Power BI · DAX · SQL · Python  
-[LinkedIn](https://www.linkedin.com/in/nachodiazgcom/) · [GitHub](https://github.com/Nchodiaz)
+**Ignacio Díaz Guidet** — Junior Data Analyst · Power BI · DAX · SQL · Python
+
+[LinkedIn](https://www.linkedin.com/in/nachodiazg/) · [GitHub](https://github.com/Nchodiaz)
 

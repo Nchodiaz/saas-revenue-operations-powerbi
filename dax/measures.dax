@@ -1,30 +1,50 @@
-// Core revenue measures
+// Core revenue measures — month-grain model, latest visible month for snapshots
+Snapshot Month =
+MAX ( DimDate[MonthStart] )
+
 MRR =
-SUM ( FactMonthlyRevenue[EndingMRR] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[EndingMRR] ), DimDate[MonthStart] = MonthKey )
 
 ARR =
 [MRR] * 12
 
 Beginning MRR =
-SUM ( FactMonthlyRevenue[BeginningMRR] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[BeginningMRR] ), DimDate[MonthStart] = MonthKey )
 
 New MRR =
-SUM ( FactMonthlyRevenue[NewMRR] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[NewMRR] ), DimDate[MonthStart] = MonthKey )
 
 Expansion MRR =
-SUM ( FactMonthlyRevenue[ExpansionMRR] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[ExpansionMRR] ), DimDate[MonthStart] = MonthKey )
 
 Contraction MRR =
-SUM ( FactMonthlyRevenue[ContractionMRR] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[ContractionMRR] ), DimDate[MonthStart] = MonthKey )
 
 Churn MRR =
-SUM ( FactMonthlyRevenue[ChurnMRR] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[ChurnMRR] ), DimDate[MonthStart] = MonthKey )
 
 Net New MRR =
 [New MRR] + [Expansion MRR] - [Contraction MRR] - [Churn MRR]
 
 MRR Previous Month =
-CALCULATE ( [MRR], DATEADD ( DimDate[MonthStart], -1, MONTH ) )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    IF (
+        NOT ISBLANK ( MonthKey ),
+        CALCULATE ( [MRR], REMOVEFILTERS ( DimDate ), DimDate[MonthStart] = EDATE ( MonthKey, -1 ) )
+    )
 
 MRR Growth % =
 DIVIDE ( [MRR] - [MRR Previous Month], [MRR Previous Month] )
@@ -40,19 +60,28 @@ DIVIDE ( [Beginning MRR] - [Contraction MRR] - [Churn MRR], [Beginning MRR] )
 
 // Customer measures
 Active Customers =
-CALCULATE (
-    DISTINCTCOUNT ( FactMonthlyRevenue[CustomerID] ),
-    FactMonthlyRevenue[IsActiveEnd] = 1
-)
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( FactMonthlyRevenue[CustomerID] ),
+        FactMonthlyRevenue[IsActiveEnd] = 1,
+        DimDate[MonthStart] = MonthKey
+    )
 
 Beginning Customers =
-SUM ( FactMonthlyRevenue[IsActiveStart] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[IsActiveStart] ), DimDate[MonthStart] = MonthKey )
 
 New Customers =
-SUM ( FactMonthlyRevenue[IsNew] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[IsNew] ), DimDate[MonthStart] = MonthKey )
 
 Churned Customers =
-SUM ( FactMonthlyRevenue[IsChurned] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    CALCULATE ( SUM ( FactMonthlyRevenue[IsChurned] ), DimDate[MonthStart] = MonthKey )
 
 Logo Churn % =
 DIVIDE ( [Churned Customers], [Beginning Customers] )
@@ -74,7 +103,9 @@ Support Tickets =
 SUM ( FactMonthlyRevenue[SupportTickets] )
 
 Tickets per Customer =
-DIVIDE ( [Support Tickets], [Active Customers] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    DIVIDE ( CALCULATE ( [Support Tickets], DimDate[MonthStart] = MonthKey ), [Active Customers] )
 
 Average NPS =
 AVERAGE ( FactMonthlyRevenue[NPS] )
@@ -102,24 +133,39 @@ CAC =
 DIVIDE ( [Marketing Spend], [Marketing New Customers] )
 
 LTV =
-DIVIDE ( [ARPA] * [Gross Margin %], [Logo Churn %] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    DIVIDE (
+        [ARPA] * CALCULATE ( [Gross Margin %], DimDate[MonthStart] = MonthKey ),
+        [Logo Churn %]
+    )
 
 LTV to CAC =
 DIVIDE ( [LTV], [CAC] )
 
 // Target measures
 MRR Target =
-SUM ( Targets[MRRTarget] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    IF (
+        NOT ( ISFILTERED ( DimCustomer ) || ISFILTERED ( DimPlan ) || ISFILTERED ( DimRegion ) ),
+        CALCULATE ( SUM ( Targets[MRRTarget] ), DimDate[MonthStart] = MonthKey )
+    )
 
 MRR vs Target =
-[MRR] - [MRR Target]
+IF ( NOT ISBLANK ( [MRR Target] ), [MRR] - [MRR Target] )
 
 MRR Target Attainment % =
 DIVIDE ( [MRR], [MRR Target] )
 
 NRR Target =
-AVERAGE ( Targets[NRRTarget] )
+VAR MonthKey = [Snapshot Month]
+RETURN
+    IF (
+        NOT ( ISFILTERED ( DimCustomer ) || ISFILTERED ( DimPlan ) || ISFILTERED ( DimRegion ) ),
+        CALCULATE ( AVERAGE ( Targets[NRRTarget] ), DimDate[MonthStart] = MonthKey )
+    )
 
 NRR vs Target =
-[NRR %] - [NRR Target]
+IF ( NOT ISBLANK ( [NRR Target] ), [NRR %] - [NRR Target] )
 

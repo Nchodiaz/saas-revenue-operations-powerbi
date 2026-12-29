@@ -86,16 +86,16 @@ def create_dashboard(summary: pd.DataFrame, headline: dict[str, float | int | st
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
     fig = plt.figure(figsize=(16, 9), facecolor="#F8FAFC")
     grid = fig.add_gridspec(
-        12, 24, left=0.085, right=0.98, top=0.93, bottom=0.07, hspace=1.4, wspace=1.4
+        12, 24, left=0.085, right=0.98, top=0.86, bottom=0.07, hspace=1.4, wspace=1.4
     )
 
     fig.text(
-        0.04, 0.955, "SaaS Revenue Operations", fontsize=23, fontweight="bold", color="#0F172A"
+        0.085, 0.955, "SaaS Revenue Operations", fontsize=23, fontweight="bold", color="#0F172A"
     )
     fig.text(
-        0.04,
-        0.925,
-        "Executive overview · synthetic portfolio dataset · Jan 2024–Dec 2025",
+        0.085,
+        0.915,
+        "Executive design preview · synthetic data · Jan 2024–Dec 2025 · KPIs as of Dec 2025",
         color="#64748B",
     )
 

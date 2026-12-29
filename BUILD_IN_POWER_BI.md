@@ -15,8 +15,7 @@ measure, relationship and design decision needed to reproduce it.
 ## 2. Build the semantic model
 
 Create the relationships listed in `model/relationships.md`. Every relationship is one-to-many
-with single-direction filtering from the dimension to the fact. Mark `DimDate[MonthStart]` as the
-date table and hide keys from report view.
+with single-direction filtering from the dimension to the fact. `DimDate` has one record per month, so do not mark it as a daily date table. Use `YearMonth` and hide keys from report view. Follow the [grain and filter rules](model/relationships.md).
 
 ## 3. Add explicit measures
 
@@ -39,9 +38,13 @@ executive page. Save the finished file as `SaaS-Revenue-Operations.pbix`.
 
 Before publishing, confirm:
 
-- December 2025 MRR matches `data/portfolio_metrics.json`.
+- December 2025 MRR is €264,133.24; November is €297,314.39. December ARR is €3,169,598.88.
+- Selecting November and December together returns December MRR (€264,133.24), not their sum (€561,447.63). The MRR target is €310,694 and prior-month MRR remains November (€297,314.39), even when December alone is selected.
+- When region, plan or a customer attribute is filtered, global target comparisons are blank; acquisition visuals are scoped to date/channel only.
 - Each monthly MRR bridge reconciles to less than €0.01 difference.
 - All dimension keys are unique and no fact keys are orphaned.
 - NRR and logo churn return blank, not zero, when beginning balances are unavailable.
-- Page slicers filter every visual as expected.
+- Page slicers filter only the visuals supported by their fact grain; test all four pages in Desktop.
+
+The December 2026 audit reproduced the CSV data and reconciled monthly figures independently in Python. DAX measure definitions were reviewed for month-grain semantics, but they still need the native Power BI Desktop checks above before a final report is published.
 
