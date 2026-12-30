@@ -4,9 +4,14 @@
 [![DAX](https://img.shields.io/badge/DAX-30%2B%20measures-2563EB)](dax/measures.dax)
 [![Model](https://img.shields.io/badge/model-star%20schema-0F766E)](model/relationships.md)
 
-A source-controlled Power BI semantic-model and report-design case study for a fictional B2B SaaS company. **The included PNG is an analytical preview, not a screenshot of a native Power BI report. A `.pbix` is not included.** It combines
-subscription revenue, customer retention, profitability, support operations and acquisition
-efficiency in one semantic model.
+Which subscription plan drove the largest loss of recurring revenue? This case study
+uses synthetic B2B SaaS data to compare cancellations, account value and acquisition.
+
+**[Open the Power BI project](powerbi/Revenue.pbip)** · [Refresh and verification guide](BUILD_IN_POWER_BI.md) · [Plan breakdown](reports/december-churn.csv)
+
+Download the whole repository to keep the report, model and seven CSVs together.
+This editable four-page project is pending a Power BI Desktop refresh and visual review.
+The image below is a Python-generated design preview. No native screenshots or PBIX export are included.
 
 ![Executive dashboard design preview](assets/dashboard-preview.png)
 
@@ -118,17 +123,17 @@ fully qualified and measure references are unqualified, following Microsoft's
 | Page | Decision supported |
 |---|---|
 | Executive overview | Revenue trajectory, retention, margin and target performance |
-| Customer retention | Cohorts, churn risk and account health |
+| Customer retention | Cancellations by plan, churn history and account health |
 | Acquisition efficiency | Funnel conversion, spend, CAC and contextual LTV:CAC (August 2025 default) |
 | Operations and margin | Support demand, NPS and plan economics |
 
-The exact visuals, fields and formatting rules are documented in
-[`report/REPORT_SPEC.md`](report/REPORT_SPEC.md).
+See [report pages and filter behavior](report/REPORT_SPEC.md).
 
 ## Repository structure
 
 ```text
 .
+├── powerbi/                    # Revenue.pbip, report pages and import model
 ├── data/                       # Seven Power BI-ready CSV tables
 ├── dax/measures.dax            # Explicit DAX measures
 ├── model/relationships.md      # Cardinality and filter direction
@@ -144,7 +149,7 @@ The exact visuals, fields and formatting rules are documented in
 └── DATA_DICTIONARY.md
 ```
 
-## Build the project
+## Reproduce the synthetic data and preview (optional)
 
 ```bash
 python -m venv .venv
@@ -156,10 +161,8 @@ python -m src.portfolio_assets
 pytest -q
 ```
 
-Then follow [`BUILD_IN_POWER_BI.md`](BUILD_IN_POWER_BI.md) to import the tables, create the
-relationships, add the measures and build the report pages. Power BI Desktop can also save a
-project as text-based PBIP files for source control; Microsoft documents that workflow in
-[Power BI Desktop projects](https://learn.microsoft.com/power-bi/developer/projects/projects-overview).
+The committed CSVs can be used directly. Follow [the Desktop guide](BUILD_IN_POWER_BI.md)
+to set the source folder and refresh the report.
 
 The Excel analytical handoff is available at
 [`reports/saas-revenue-operations-powerbi.xlsx`](reports/saas-revenue-operations-powerbi.xlsx).

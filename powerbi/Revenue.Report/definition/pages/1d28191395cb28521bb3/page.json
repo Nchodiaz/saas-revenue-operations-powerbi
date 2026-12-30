@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "1d28191395cb28521bb3",
+  "displayName": "02   Customer retention  ·  Synthetic data",
+  "height": 720,
+  "width": 1280,
+  "displayOption": "FitToPage",
+  "visualInteractions": [
+    {
+      "source": "3edc8a89b9bc0db3e2d1",
+      "target": "2db9ef216a86c431aafc",
+      "type": "NoFilter"
+    }
+  ]
+}

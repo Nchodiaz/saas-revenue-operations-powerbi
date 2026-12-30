@@ -3,7 +3,7 @@
 
 // DimDate
 let
-    Source = Csv.Document(File.Contents(pDataFolder & "\\dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(pDataFolder & "\dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Types = Table.TransformColumnTypes(Headers, {{"DateKey", Int64.Type}, {"MonthStart", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}}, "en-US")
 in
@@ -11,7 +11,7 @@ in
 
 // DimCustomer
 let
-    Source = Csv.Document(File.Contents(pDataFolder & "\\dim_customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(pDataFolder & "\dim_customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Types = Table.TransformColumnTypes(Headers, {{"CustomerID", type text}, {"CustomerName", type text}, {"Segment", type text}, {"Industry", type text}, {"AcquisitionChannel", type text}, {"AcquisitionDate", type date}, {"InitialPlanID", type text}, {"RegionID", type text}}, "en-US")
 in
@@ -19,7 +19,7 @@ in
 
 // DimPlan
 let
-    Source = Csv.Document(File.Contents(pDataFolder & "\\dim_plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(pDataFolder & "\dim_plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Types = Table.TransformColumnTypes(Headers, {{"PlanID", type text}, {"PlanName", type text}, {"BaseMRR", Currency.Type}, {"IncludedSeats", Int64.Type}, {"GrossMarginRate", Percentage.Type}, {"SupportTier", type text}}, "en-US")
 in
@@ -27,7 +27,7 @@ in
 
 // DimRegion
 let
-    Source = Csv.Document(File.Contents(pDataFolder & "\\dim_region.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(pDataFolder & "\dim_region.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Types = Table.TransformColumnTypes(Headers, {{"RegionID", type text}, {"Region", type text}, {"Country", type text}}, "en-US")
 in
@@ -35,7 +35,7 @@ in
 
 // FactMonthlyRevenue
 let
-    Source = Csv.Document(File.Contents(pDataFolder & "\\fact_monthly_revenue.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_monthly_revenue.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Types = Table.TransformColumnTypes(Headers, {
         {"DateKey", Int64.Type}, {"CustomerID", type text}, {"PlanID", type text}, {"RegionID", type text},
@@ -50,7 +50,7 @@ in
 
 // FactMarketing
 let
-    Source = Csv.Document(File.Contents(pDataFolder & "\\fact_marketing.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_marketing.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Types = Table.TransformColumnTypes(Headers, {{"DateKey", Int64.Type}, {"Channel", type text}, {"Spend", Currency.Type}, {"Leads", Int64.Type}, {"SQLs", Int64.Type}, {"NewCustomers", Int64.Type}}, "en-US")
 in
@@ -58,7 +58,7 @@ in
 
 // Targets
 let
-    Source = Csv.Document(File.Contents(pDataFolder & "\\targets.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(pDataFolder & "\targets.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Types = Table.TransformColumnTypes(Headers, {{"DateKey", Int64.Type}, {"MRRTarget", Currency.Type}, {"NRRTarget", Percentage.Type}, {"LogoChurnTarget", Percentage.Type}, {"GrossMarginTarget", Percentage.Type}}, "en-US")
 in

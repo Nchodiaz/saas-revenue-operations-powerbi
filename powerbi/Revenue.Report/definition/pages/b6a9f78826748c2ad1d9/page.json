@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "b6a9f78826748c2ad1d9",
+  "displayName": "01   Executive overview  ·  Synthetic data",
+  "height": 720,
+  "width": 1280,
+  "displayOption": "FitToPage",
+  "visualInteractions": [
+    {
+      "source": "05eb76bc47f51685ba3b",
+      "target": "cb4e7d7d6eb72cbc1282",
+      "type": "NoFilter"
+    }
+  ]
+}
