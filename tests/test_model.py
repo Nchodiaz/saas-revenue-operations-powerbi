@@ -32,3 +32,17 @@ def test_first_customer_month_is_new_mrr() -> None:
     assert (first_rows["BeginningMRR"] == 0).all()
     assert (first_rows["NewMRR"] == first_rows["EndingMRR"]).all()
     assert (first_rows["IsNew"] == 1).all()
+
+
+def test_december_churn_breakdown_matches_monthly_bridge() -> None:
+    from src.portfolio_assets import churn_by_plan, monthly_summary
+
+    plans = churn_by_plan(20251201)
+    december = monthly_summary().query("DateKey == 20251201").iloc[0]
+    assert plans.OpeningAccounts.sum() == december.BeginningCustomers
+    assert plans.Cancellations.sum() == december.ChurnedCustomers
+    assert np.isclose(plans.LostMRR.sum(), december.ChurnMRR)
+    assert np.isclose(plans.LostMRRShare.sum(), 1)
+    scale = plans.set_index("PlanName").loc["Scale"]
+    assert scale.Cancellations == 7
+    assert round(scale.LostMRRShare * 100, 1) == 75.3

@@ -3,7 +3,6 @@
 [![Power BI](https://img.shields.io/badge/Power%20BI-semantic%20model-F2C811?logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
 [![DAX](https://img.shields.io/badge/DAX-30%2B%20measures-2563EB)](dax/measures.dax)
 [![Model](https://img.shields.io/badge/model-star%20schema-0F766E)](model/relationships.md)
-[![Tests](https://img.shields.io/badge/model%20checks-passing-047857)](#quality-controls)
 
 A source-controlled Power BI semantic-model and report-design case study for a fictional B2B SaaS company. **The included PNG is an analytical preview, not a screenshot of a native Power BI report. A `.pbix` is not included.** It combines
 subscription revenue, customer retention, profitability, support operations and acquisition
@@ -43,11 +42,29 @@ construction of the synthetic dataset: spend, leads, SQLs and marketing new cust
 in September–December. December therefore reflects both retention pressure and an acquisition
 cutoff; the data do not establish that retention alone caused the slowdown.
 
-1. Investigate churn by plan, segment, support load and NPS.
-2. Prioritize a customer-success intervention for high-MRR accounts with deteriorating service signals.
-3. Separately assess acquisition efficiency using an active acquisition month. August 2025, the last
-   such month, has €15,090.34 in spend, 287 leads, 83 SQLs, 22 new customers and €685.92 CAC.
-   December CAC is undefined (blank), not zero.
+### Which accounts warrant a retention review?
+
+Seven cancellations on **Scale** accounted for **75.3% of December MRR lost to churn**.
+Growth lost more customers, but each cancellation cost much less recurring revenue.
+
+| Plan | Opening accounts | Cancellations | Logo churn | MRR lost to churn |
+|---|---:|---:|---:|---:|
+| Starter | 112 | 0 | 0.0% | €0.00 |
+| Growth | 120 | 10 | 8.3% | €9,589.53 |
+| Scale | 37 | 7 | 18.9% | €29,255.12 |
+| **Total** | **269** | **17** | **6.3%** | **€38,844.65** |
+
+[Download the plan breakdown](reports/december-churn.csv). The denominator for 75.3% is
+gross recurring revenue lost to cancellations. After expansion (+€6,297.76), contraction
+(−€634.26) and zero new MRR, the **net** change was −€33,181.15.
+
+Review renewal history, support tickets and NPS for those seven accounts against retained
+Scale customers before deciding on an intervention. One simulated month with 37 opening
+accounts cannot establish a lasting pattern or the cause of the cancellations.
+
+For acquisition efficiency use August 2025, the final active month. Spend of €15,090.34
+brought 22 new customers from 287 leads and 83 sales-qualified leads (€685.92 CAC).
+December CAC is undefined because no new customers were acquired.
 
 ## What this project demonstrates
 
@@ -135,6 +152,7 @@ python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m src.generate_data
+python -m src.portfolio_assets
 pytest -q
 ```
 
@@ -148,8 +166,8 @@ The Excel analytical handoff is available at
 
 ## Quality controls
 
-**Reproduced 29 December 2026:** both Python tests passed, the synthetic data generator reproduced the committed CSV data, and the 5,308 customer-month rows reconcile to December MRR €264,133.24 and ARR €3,169,598.88. The DAX source was reviewed for correct monthly snapshot grain; native Desktop execution is still required as described in [the build guide](BUILD_IN_POWER_BI.md).
-
+The checks below concern the synthetic CSVs. The [Desktop checks](BUILD_IN_POWER_BI.md)
+cover the separate DAX and filter validation still needed in Power BI.
 
 - 5,308 customer-month revenue rows and 120 month-channel marketing rows.
 - Zero duplicate dimension keys.
