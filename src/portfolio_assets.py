@@ -81,6 +81,23 @@ def metrics(summary: pd.DataFrame) -> dict[str, float | int | str]:
     }
 
 
+def churn_by_plan(date_key: int) -> pd.DataFrame:
+    revenue = pd.read_csv(DATA / "fact_monthly_revenue.csv")
+    plans = pd.read_csv(DATA / "dim_plan.csv")[["PlanID", "PlanName"]]
+    result = (
+        revenue.loc[revenue.DateKey == date_key]
+        .merge(plans, on="PlanID", validate="many_to_one")
+        .groupby("PlanName", as_index=False)
+        .agg(OpeningAccounts=("IsActiveStart", "sum"), Cancellations=("IsChurned", "sum"),
+             LostMRR=("ChurnMRR", "sum"))
+    )
+    result["LostMRR"] = result.LostMRR.round(2)
+    result["LogoChurn"] = result.Cancellations / result.OpeningAccounts.replace(0, np.nan)
+    total = result.LostMRR.sum()
+    result["LostMRRShare"] = result.LostMRR / total if total else np.nan
+    return result.sort_values("LostMRR", ascending=False).reset_index(drop=True)
+
+
 def create_dashboard(summary: pd.DataFrame, headline: dict[str, float | int | str]) -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
@@ -146,6 +163,7 @@ def create_dashboard(summary: pd.DataFrame, headline: dict[str, float | int | st
     )
     trend.fill_between(summary["MonthStart"], summary["MRR"], color="#DBEAFE", alpha=0.65)
     trend.set_title("Monthly recurring revenue", loc="left", fontweight="bold", color="#0F172A")
+    trend.set_xlim(summary["MonthStart"].min(), summary["MonthStart"].max())
     trend.legend(frameon=False, loc="upper left")
     trend.grid(axis="y", color="#E2E8F0", linewidth=0.8)
     trend.spines[["top", "right", "left"]].set_visible(False)
@@ -201,11 +219,13 @@ def create_dashboard(summary: pd.DataFrame, headline: dict[str, float | int | st
         fontweight="bold",
         color="#0F172A",
     )
+    churn = churn_by_plan(20251201)
+    churn.round(6).to_csv(ROOT / "reports" / "december-churn.csv", index=False)
+    top = churn.iloc[0]
     bullets = [
-        f"MRR grew {headline['mrr_yoy_growth']:.1%} year over year.",
-        f"NRR closed at {headline['nrr']:.1%}; expansion did not fully offset "
-        "contraction and churn.",
-        f"MRR target attainment was {headline['target_attainment']:.1%} in December 2025.",
+        f"{top.PlanName} accounts drove {top.LostMRRShare:.1%} of MRR lost to cancellations.",
+        f"Review renewals and support history for the {int(top.Cancellations)} lost accounts.",
+        "The synthetic scenario stops new acquisition after August.",
     ]
     for idx, bullet in enumerate(bullets):
         insights.text(
