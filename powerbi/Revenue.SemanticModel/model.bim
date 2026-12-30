@@ -1,0 +1,905 @@
+{
+  "name": "Revenue",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "MonthStart",
+            "dataType": "dateTime",
+            "sourceColumn": "MonthStart",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNumber",
+            "dataType": "int64",
+            "sourceColumn": "MonthNumber",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNumber"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(pDataFolder & \"\\dim_date.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"DateKey\", Int64.Type}, {\"MonthStart\", type date}, {\"Year\", Int64.Type}, {\"Quarter\", type text}, {\"MonthNumber\", Int64.Type}, {\"MonthName\", type text}, {\"YearMonth\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CustomerName",
+            "dataType": "string",
+            "sourceColumn": "CustomerName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Industry",
+            "dataType": "string",
+            "sourceColumn": "Industry",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AcquisitionChannel",
+            "dataType": "string",
+            "sourceColumn": "AcquisitionChannel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AcquisitionDate",
+            "dataType": "dateTime",
+            "sourceColumn": "AcquisitionDate",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "InitialPlanID",
+            "dataType": "string",
+            "sourceColumn": "InitialPlanID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "RegionID",
+            "dataType": "string",
+            "sourceColumn": "RegionID",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(pDataFolder & \"\\dim_customer.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"CustomerID\", type text}, {\"CustomerName\", type text}, {\"Segment\", type text}, {\"Industry\", type text}, {\"AcquisitionChannel\", type text}, {\"AcquisitionDate\", type date}, {\"InitialPlanID\", type text}, {\"RegionID\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimPlan",
+        "columns": [
+          {
+            "name": "PlanID",
+            "dataType": "string",
+            "sourceColumn": "PlanID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "PlanName",
+            "dataType": "string",
+            "sourceColumn": "PlanName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BaseMRR",
+            "dataType": "decimal",
+            "sourceColumn": "BaseMRR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IncludedSeats",
+            "dataType": "int64",
+            "sourceColumn": "IncludedSeats",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GrossMarginRate",
+            "dataType": "double",
+            "sourceColumn": "GrossMarginRate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SupportTier",
+            "dataType": "string",
+            "sourceColumn": "SupportTier",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPlan",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(pDataFolder & \"\\dim_plan.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"PlanID\", type text}, {\"PlanName\", type text}, {\"BaseMRR\", Currency.Type}, {\"IncludedSeats\", Int64.Type}, {\"GrossMarginRate\", Percentage.Type}, {\"SupportTier\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimRegion",
+        "columns": [
+          {
+            "name": "RegionID",
+            "dataType": "string",
+            "sourceColumn": "RegionID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimRegion",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(pDataFolder & \"\\dim_region.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"RegionID\", type text}, {\"Region\", type text}, {\"Country\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactMonthlyRevenue",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "PlanID",
+            "dataType": "string",
+            "sourceColumn": "PlanID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "RegionID",
+            "dataType": "string",
+            "sourceColumn": "RegionID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "BeginningMRR",
+            "dataType": "decimal",
+            "sourceColumn": "BeginningMRR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NewMRR",
+            "dataType": "decimal",
+            "sourceColumn": "NewMRR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ExpansionMRR",
+            "dataType": "decimal",
+            "sourceColumn": "ExpansionMRR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ContractionMRR",
+            "dataType": "decimal",
+            "sourceColumn": "ContractionMRR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ChurnMRR",
+            "dataType": "decimal",
+            "sourceColumn": "ChurnMRR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EndingMRR",
+            "dataType": "decimal",
+            "sourceColumn": "EndingMRR",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RecognizedRevenue",
+            "dataType": "decimal",
+            "sourceColumn": "RecognizedRevenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HostingCost",
+            "dataType": "decimal",
+            "sourceColumn": "HostingCost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SupportCost",
+            "dataType": "decimal",
+            "sourceColumn": "SupportCost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GrossProfit",
+            "dataType": "decimal",
+            "sourceColumn": "GrossProfit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SupportTickets",
+            "dataType": "int64",
+            "sourceColumn": "SupportTickets",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NPS",
+            "dataType": "int64",
+            "sourceColumn": "NPS",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsActiveStart",
+            "dataType": "int64",
+            "sourceColumn": "IsActiveStart",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsNew",
+            "dataType": "int64",
+            "sourceColumn": "IsNew",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsChurned",
+            "dataType": "int64",
+            "sourceColumn": "IsChurned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsActiveEnd",
+            "dataType": "int64",
+            "sourceColumn": "IsActiveEnd",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactMonthlyRevenue",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(pDataFolder & \"\\fact_monthly_revenue.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {",
+                "        {\"DateKey\", Int64.Type}, {\"CustomerID\", type text}, {\"PlanID\", type text}, {\"RegionID\", type text},",
+                "        {\"BeginningMRR\", Currency.Type}, {\"NewMRR\", Currency.Type}, {\"ExpansionMRR\", Currency.Type},",
+                "        {\"ContractionMRR\", Currency.Type}, {\"ChurnMRR\", Currency.Type}, {\"EndingMRR\", Currency.Type},",
+                "        {\"RecognizedRevenue\", Currency.Type}, {\"HostingCost\", Currency.Type}, {\"SupportCost\", Currency.Type},",
+                "        {\"GrossProfit\", Currency.Type}, {\"SupportTickets\", Int64.Type}, {\"NPS\", Int64.Type},",
+                "        {\"IsActiveStart\", Int64.Type}, {\"IsNew\", Int64.Type}, {\"IsChurned\", Int64.Type}, {\"IsActiveEnd\", Int64.Type}",
+                "    }, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Snapshot Month",
+            "expression": [
+              "MAX ( DimDate[MonthStart] )"
+            ],
+            "formatString": "yyyy-MM"
+          },
+          {
+            "name": "MRR",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[EndingMRR] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "ARR",
+            "expression": [
+              "[MRR] * 12"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Beginning MRR",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[BeginningMRR] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "New MRR",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[NewMRR] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Expansion MRR",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[ExpansionMRR] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Contraction MRR",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[ContractionMRR] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Churn MRR",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[ChurnMRR] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Net New MRR",
+            "expression": [
+              "[New MRR] + [Expansion MRR] - [Contraction MRR] - [Churn MRR]"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "MRR Previous Month",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( MonthKey ),",
+              "        CALCULATE ( [MRR], REMOVEFILTERS ( DimDate ), DimDate[MonthStart] = EDATE ( MonthKey, -1 ) )",
+              "    )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "MRR Growth %",
+            "expression": [
+              "DIVIDE ( [MRR] - [MRR Previous Month], [MRR Previous Month] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "NRR %",
+            "expression": [
+              "DIVIDE (",
+              "    [Beginning MRR] + [Expansion MRR] - [Contraction MRR] - [Churn MRR],",
+              "    [Beginning MRR]",
+              ")"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "GRR %",
+            "expression": [
+              "DIVIDE ( [Beginning MRR] - [Contraction MRR] - [Churn MRR], [Beginning MRR] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Active Customers",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE (",
+              "        DISTINCTCOUNT ( FactMonthlyRevenue[CustomerID] ),",
+              "        FactMonthlyRevenue[IsActiveEnd] = 1,",
+              "        DimDate[MonthStart] = MonthKey",
+              "    )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Beginning Customers",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[IsActiveStart] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "New Customers",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[IsNew] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Churned Customers",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    CALCULATE ( SUM ( FactMonthlyRevenue[IsChurned] ), DimDate[MonthStart] = MonthKey )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Logo Churn %",
+            "expression": [
+              "DIVIDE ( [Churned Customers], [Beginning Customers] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "ARPA",
+            "expression": [
+              "DIVIDE ( [MRR], [Active Customers] )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Revenue",
+            "expression": [
+              "SUM ( FactMonthlyRevenue[RecognizedRevenue] )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Gross Profit",
+            "expression": [
+              "SUM ( FactMonthlyRevenue[GrossProfit] )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": [
+              "DIVIDE ( [Gross Profit], [Revenue] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Support Tickets",
+            "expression": [
+              "SUM ( FactMonthlyRevenue[SupportTickets] )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Tickets per Customer",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    DIVIDE ( CALCULATE ( [Support Tickets], DimDate[MonthStart] = MonthKey ), [Active Customers] )"
+            ],
+            "formatString": "0.00"
+          },
+          {
+            "name": "Average NPS",
+            "expression": [
+              "AVERAGE ( FactMonthlyRevenue[NPS] )"
+            ],
+            "formatString": "0.00"
+          },
+          {
+            "name": "LTV",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    DIVIDE (",
+              "        [ARPA] * CALCULATE ( [Gross Margin %], DimDate[MonthStart] = MonthKey ),",
+              "        [Logo Churn %]",
+              "    )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "LTV to CAC",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( DimDate[MonthStart] )",
+              "        && NOT ( ISFILTERED ( DimCustomer ) || ISFILTERED ( DimPlan ) || ISFILTERED ( DimRegion ) )",
+              "        && NOT ( ISFILTERED ( FactMarketing ) || ISFILTERED ( FactMonthlyRevenue ) ),",
+              "    DIVIDE ( [LTV], [CAC] )",
+              ")"
+            ],
+            "formatString": "0.00"
+          },
+          {
+            "name": "MRR Target",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    IF (",
+              "        NOT ( ISFILTERED ( DimCustomer ) || ISFILTERED ( DimPlan ) || ISFILTERED ( DimRegion ) ),",
+              "        CALCULATE ( SUM ( Targets[MRRTarget] ), DimDate[MonthStart] = MonthKey )",
+              "    )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "MRR vs Target",
+            "expression": [
+              "IF ( NOT ISBLANK ( [MRR Target] ), [MRR] - [MRR Target] )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "MRR Target Attainment %",
+            "expression": [
+              "DIVIDE ( [MRR], [MRR Target] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "NRR Target",
+            "expression": [
+              "VAR MonthKey = [Snapshot Month]",
+              "RETURN",
+              "    IF (",
+              "        NOT ( ISFILTERED ( DimCustomer ) || ISFILTERED ( DimPlan ) || ISFILTERED ( DimRegion ) ),",
+              "        CALCULATE ( AVERAGE ( Targets[NRRTarget] ), DimDate[MonthStart] = MonthKey )",
+              "    )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "NRR vs Target",
+            "expression": [
+              "IF ( NOT ISBLANK ( [NRR Target] ), [NRR %] - [NRR Target] )"
+            ],
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "FactMarketing",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "Channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Spend",
+            "dataType": "decimal",
+            "sourceColumn": "Spend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Leads",
+            "dataType": "int64",
+            "sourceColumn": "Leads",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQLs",
+            "dataType": "int64",
+            "sourceColumn": "SQLs",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NewCustomers",
+            "dataType": "int64",
+            "sourceColumn": "NewCustomers",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactMarketing",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(pDataFolder & \"\\fact_marketing.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"DateKey\", Int64.Type}, {\"Channel\", type text}, {\"Spend\", Currency.Type}, {\"Leads\", Int64.Type}, {\"SQLs\", Int64.Type}, {\"NewCustomers\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Marketing Spend",
+            "expression": [
+              "SUM ( FactMarketing[Spend] )"
+            ],
+            "formatString": "€#,0.00"
+          },
+          {
+            "name": "Leads",
+            "expression": [
+              "SUM ( FactMarketing[Leads] )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Sales Qualified Leads",
+            "expression": [
+              "SUM ( FactMarketing[SQLs] )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Marketing New Customers",
+            "expression": [
+              "SUM ( FactMarketing[NewCustomers] )"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Lead to SQL %",
+            "expression": [
+              "DIVIDE ( [Sales Qualified Leads], [Leads] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "SQL to Customer %",
+            "expression": [
+              "DIVIDE ( [Marketing New Customers], [Sales Qualified Leads] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "CAC",
+            "expression": [
+              "DIVIDE ( [Marketing Spend], [Marketing New Customers] )"
+            ],
+            "formatString": "€#,0.00"
+          }
+        ]
+      },
+      {
+        "name": "Targets",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "MRRTarget",
+            "dataType": "decimal",
+            "sourceColumn": "MRRTarget",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NRRTarget",
+            "dataType": "double",
+            "sourceColumn": "NRRTarget",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LogoChurnTarget",
+            "dataType": "double",
+            "sourceColumn": "LogoChurnTarget",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GrossMarginTarget",
+            "dataType": "double",
+            "sourceColumn": "GrossMarginTarget",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Targets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(pDataFolder & \"\\targets.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"DateKey\", Int64.Type}, {\"MRRTarget\", Currency.Type}, {\"NRRTarget\", Percentage.Type}, {\"LogoChurnTarget\", Percentage.Type}, {\"GrossMarginTarget\", Percentage.Type}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "b4dd2253-e63e-55df-aab9-96998545a2e6",
+        "fromTable": "FactMonthlyRevenue",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "cfa3b10c-15d9-5821-86a1-3e58d64a559d",
+        "fromTable": "FactMarketing",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "c2058487-e8f4-5be7-b0f1-6bbe2f928912",
+        "fromTable": "Targets",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "ef0778f9-e8e9-5382-9125-64e5759acc7d",
+        "fromTable": "FactMonthlyRevenue",
+        "fromColumn": "PlanID",
+        "toTable": "DimPlan",
+        "toColumn": "PlanID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "42bf5bfb-084f-50d9-bc65-05cd2f5bf91f",
+        "fromTable": "FactMonthlyRevenue",
+        "fromColumn": "RegionID",
+        "toTable": "DimRegion",
+        "toColumn": "RegionID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "aa92127a-4c57-5442-bc28-f19ad5d6f553",
+        "fromTable": "FactMonthlyRevenue",
+        "fromColumn": "CustomerID",
+        "toTable": "DimCustomer",
+        "toColumn": "CustomerID",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "pDataFolder",
+        "kind": "m",
+        "expression": "\"C:\\SaaS\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}
